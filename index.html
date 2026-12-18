@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruta España</title>
-<meta name="claude:search" content="Ruta España es una calculadora y guía web gratuita en español para vivir legalmente en España y llegar a la nacionalidad española. Respondes unas 10 preguntas (país, situación, tiempo en España, pareja, hijos, trabajo o estudios, antecedentes, idioma) y te dice cuántos años faltan hasta el DNI, el coste aproximado, la mejor vía y las alternativas, con un paso a paso detallado. Rojo y amarillo, tipo simulador o cuestionario de trámites.">
+<meta name="claude:search" content="Ruta España es una calculadora y guía gratuita, en español, inglés y árabe, para vivir legalmente en España y llegar a la nacionalidad española. Buscas tu pasaporte con su bandera y respondes preguntas de una en una; te da un semáforo, los años y fechas hasta el DNI, el coste, la mejor vía y alternativas, con un paso a paso y una lupa que explica cada término en lenguaje fácil. Rojo y amarillo, tipo asistente de trámites.">
 <meta name="theme-color" content="#a5141b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,223 +13,570 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150d0d);--ink:light-dark(#1a1111,#f6eeee);--mut:light-dark(#6a5b5b,#bba9a9);--red:#a5141b;--red2:light-dark(#a5141b,#e0444b);--yel:#f2b705;--pan:light-dark(#f7f1ea,#231616);--line:light-dark(#e3d8d0,#3a2626);--ok:light-dark(#1d7a46,#5fcf8e)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf5,#150d0d);--card:light-dark(#ffffff,#1f1414);--ink:light-dark(#1a1111,#f6eeee);--mut:light-dark(#6a5b5b,#bba9a9);--red:#a5141b;--red2:light-dark(#a5141b,#ef5a60);--yel:#f2b705;--pan:light-dark(#f7efe6,#2a1b1b);--line:light-dark(#eadfd5,#3a2626);--sel:light-dark(#fdeceb,#3a1818);--g:#1f8a4c;--a:#e09a00;--r:#c42a2a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em;font-stretch:85%}
-h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;font-stretch:100%;line-height:1.25}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+:lang(ar) body,:lang(ar) button,:lang(ar) input{font-family:"IBM Plex Sans Arabic",Archivo,system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,6.4vw,54px);font-stretch:85%}h2{font-size:clamp(24px,4vw,32px);font-stretch:90%}h3{font-size:19px}
+:lang(ar) h1,:lang(ar) h2{line-height:1.35}
 a{color:var(--red2)}
 .w{max-width:1100px;margin:0 auto;padding:0 18px}
-header{background:var(--red);color:#fff;padding:22px 0 0}
-header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.logo i{width:26px;height:26px;border-radius:50%;background:var(--yel);display:inline-block;box-shadow:inset 0 0 0 6px var(--red)}
-header p.lead{font-size:18px;max-width:640px;opacity:.95;margin:0 0 18px}
-.hero{padding:26px 0 0}
-.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;background:#7d0e14;border-radius:14px 14px 0 0;padding:20px 14px 18px}
-.stop{position:relative;text-align:center;font-size:14px;font-weight:600;padding-top:34px}
-.stop::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--yel)}
-.stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
+button{font:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+header{background:var(--red);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;cursor:pointer;padding:6px 0;min-height:44px}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--yel);box-shadow:inset 0 0 0 6px var(--red);display:inline-block}
+.sp{flex:1}
+.lang{display:flex;background:rgb(0 0 0/.22);border-radius:99px;padding:3px}
+.lang button{color:#fff;background:none;border:0;border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer;font-size:15px}
+.lang button.on{background:#fff;color:var(--red);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:18px 0 34px}
+.hero p{font-size:19px;opacity:.95;margin:0 0 20px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border:0;border-radius:12px;padding:13px 20px;min-height:48px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;font-size:17px}
+.btn.y{background:var(--yel);color:#1a1111}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.big{font-size:19px;padding:16px 26px;min-height:56px}
+header .btn.g{color:#fff;border-color:rgb(255 255 255/.45)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.mock{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;box-shadow:0 18px 40px rgb(0 0 0/.25)}
+.mock small{color:var(--mut)}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#7d0e14;border-radius:16px 16px 0 0;padding:18px 10px 16px}
+.stop{position:relative;text-align:center;font-size:14px;font-weight:600;padding-top:32px;color:#fff}
+.stop::before{content:"";position:absolute;top:9px;inset-inline:0;height:4px;background:var(--yel)}
+.stop:first-child::before{inset-inline-start:50%}.stop:last-child::before{inset-inline-end:50%}
 .stop b{position:absolute;top:0;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--yel);border:4px solid #7d0e14}
 .stop small{display:block;font-weight:400;opacity:.8;font-size:13px}
-main.w{padding-top:28px;padding-bottom:40px}
-.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:22px}
-.steps{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.steps span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
-.steps span.on{background:var(--red);border-color:var(--red);color:#fff}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.opt{display:block;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
-.opt b{display:block;font-size:17px}.opt span{color:var(--mut);font-size:14px}
-.opt:hover{border-color:var(--red2)}.opt:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-button.btn,a.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
-.btn.y{background:var(--yel);color:#1a1111}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.sum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-bottom:22px}
-.big{background:var(--red);color:#fff;border-radius:14px;padding:22px}
-.big .n{font-size:clamp(44px,8vw,68px);font-weight:800;line-height:1;font-stretch:80%}
-.big p{margin:.4em 0 0;opacity:.95}
+main.w{padding-top:22px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.ben div{background:var(--pan);border-radius:14px;padding:16px}.ben b{display:block;font-size:18px}.ben span{color:var(--mut);font-size:15px}
+.tag{font-size:14px;color:var(--mut)}
+/* preguntas */
+.qv{max-width:720px;margin:0 auto}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}.prog div{height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.qv h2{margin-top:14px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:14px;text-align:start;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:60px;cursor:pointer;font-size:17px}
+.opt:hover{border-color:var(--red2)}.opt .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.on{border-color:var(--red);background:var(--sel)}.opt.on .dot{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 4px var(--card)}
+.opt small{display:block;color:var(--mut);font-size:14px}
+.fl{font-size:28px;line-height:1;flex:none;width:34px;text-align:center}
+.srch{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:56px}
+.pop{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pop button{display:flex;align-items:center;gap:6px;background:var(--pan);border:0;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;color:var(--ink);font-size:15px}
+.hint{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px;margin:0}
+/* lupa */
+.lupa{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--red2);cursor:pointer;vertical-align:middle;flex:none;padding:0;margin-inline-start:6px}
+.lupa svg{width:17px;height:17px}.lupa:hover{border-color:var(--red2)}
+.rc .lupa,.pp .lupa{background:rgb(255 255 255/.15);border-color:rgb(255 255 255/.4);color:#fff}
+/* resultado */
+.rc{background:var(--red);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.light{display:inline-flex;align-items:center;gap:10px;background:rgb(0 0 0/.25);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;font-size:15px}
+:dir(rtl) .light{padding:6px 6px 6px 14px}
+.tl3{display:inline-flex;gap:4px;background:#1a1111;border-radius:99px;padding:4px}.tl3 i{width:16px;height:16px;border-radius:50%;background:#3a2a2a;display:block}
+.tl3 i.g{background:var(--g)}.tl3 i.a{background:var(--a)}.tl3 i.r{background:var(--r)}
+.rc .n{font-size:clamp(50px,9vw,76px);font-weight:800;line-height:1;font-stretch:80%;color:var(--yel);margin-top:14px}
+.rc p{margin:.3em 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}.kv div{background:rgb(0 0 0/.22);border-radius:12px;padding:10px 12px;font-size:14px}.kv b{display:flex;align-items:center;font-size:20px;line-height:1.2}
+.rc h3{font-size:22px;margin:10px 0 4px}.rc h4{margin:16px 0 6px;font-size:14px;opacity:.85}
+.alt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font-size:15px;color:#fff;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.3);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;min-height:48px;text-align:start}
+.alt:hover{background:rgb(255 255 255/.22)}.alt b{white-space:nowrap}.alt .tl3{padding:3px}.alt .tl3 i{width:10px;height:10px}
+.dates{margin:20px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.dates::before{content:"";position:absolute;top:13px;inset-inline:12.5%;height:4px;background:var(--line);border-radius:4px}
+.dates div{text-align:center;position:relative;font-size:14px;padding:0 4px}
+.dates i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 6px;background:var(--card);border:5px solid var(--red)}
+.dates div:last-child i{background:var(--yel);border-color:var(--yel)}
+.dates b{display:block;font-size:16px}
+.pp{background:#2a1a1a;color:#fff;border-radius:16px;padding:18px;margin:16px 0}
+.pp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.pp li{display:flex;align-items:center;gap:10px;background:rgb(255 255 255/.08);border-radius:10px;padding:10px 12px;font-size:15px}
+.ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;background:var(--g);color:#fff}.ck.x{background:var(--r)}
+.ans{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.ans button{display:flex;align-items:center;gap:6px;background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:40px;cursor:pointer;color:var(--ink);font-size:14px}
+.note{border-inline-start:5px solid var(--yel);background:var(--pan);padding:12px 16px;border-radius:12px;margin:12px 0;font-size:16px}
+.note.warn{border-inline-start-color:var(--r)}
+/* plan */
 .phase{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.phase em{font-style:normal;background:var(--yel);color:#1a1111;font-weight:800;border-radius:6px;padding:2px 10px;font-size:14px}
-.st{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0;background:var(--bg)}
-.st .hd{display:flex;gap:12px;align-items:flex-start}
-.st .hd input{width:24px;height:24px;margin-top:2px;accent-color:var(--red);flex:none}
+.phase em{font-style:normal;background:var(--yel);color:#1a1111;font-weight:800;border-radius:8px;padding:2px 10px;font-size:14px}
+.st{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0;background:var(--card)}
+.st .hd{display:flex;gap:12px;align-items:flex-start}.st .hd>div{flex:1}
+.st h3{display:flex;align-items:center;gap:4px;margin:0}
+.st .hd input{width:26px;height:26px;margin-top:2px;accent-color:var(--red);flex:none}
 .st p{margin:.3em 0 0}
 .det{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.det div{background:var(--pan);border-radius:10px;padding:10px 12px;font-size:15px}
-.det h4{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}
-.det ul{margin:0;padding-left:18px}
-.lock{position:relative;margin-top:12px;border-radius:10px;background:var(--pan);padding:12px 14px;color:var(--mut);font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.lock b{color:var(--ink)}
+.det div{background:var(--pan);border-radius:12px;padding:10px 12px;font-size:15px}
+.det h4{margin:0 0 4px;font-size:13px;color:var(--mut);font-weight:600}.det ul{margin:0;padding-inline-start:18px}
+.lock{margin-top:12px;border-radius:12px;background:var(--pan);padding:12px 14px;color:var(--mut);font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.lock b{color:var(--ink)}
 .src{font-size:14px;margin-top:8px;color:var(--mut)}
-.note{border-left:5px solid var(--yel);background:var(--pan);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px}
-.warn{border-left-color:var(--red2)}
-.pay{background:#1a1111;color:#fff;border-radius:16px;padding:24px;margin:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
-.pay .pr{font-size:48px;font-weight:800;color:var(--yel);line-height:1}
-.pay ul{margin:.5em 0 0;padding-left:20px;opacity:.9}
-.dlg{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-.dlg.on{display:flex}.dlg .card{max-width:460px;width:100%;background:var(--bg)}
-input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-footer{background:var(--red);color:#fff;padding:26px 0;font-size:14px}
-footer a{color:#fff}
-.tag{font-size:13px;color:var(--mut)}
-.ok{color:var(--ok);font-weight:700}
-@media(max-width:700px){.sum,.pay{grid-template-columns:minmax(0,1fr)}.stop{font-size:11px;padding-inline:2px;line-height:1.2}.stop small{display:none}}
-.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:26px}
-.res{position:sticky;top:16px}
-.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.prog div{height:100%;background:var(--red);transition:width .3s}
-.q{margin:18px 0 0}.q h3{margin:0 0 2px}.q .tag{margin:0 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:9px 14px;min-height:44px;cursor:pointer;text-align:left}
-.chip:hover{border-color:var(--red2)}.chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-.chip:focus-visible,.alt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.rc{background:var(--red);color:#fff;border-radius:16px;padding:22px}
-.rc.ex{background:#2a1a1a;color:#fff}
-.rc .n{font-size:clamp(46px,8vw,68px);font-weight:800;line-height:1;font-stretch:80%;color:var(--yel)}
-.rc p{margin:.3em 0}.rc h3{margin:16px 0 2px;font-size:20px}.rc h4{margin:14px 0 6px;font-size:14px;opacity:.85}
-.rc .ejmark{color:#fff;opacity:.8}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}.kv div{background:rgb(0 0 0/.22);border-radius:10px;padding:10px 12px;font-size:14px}.kv b{display:block;font-size:19px;line-height:1.2}
-.alt{display:flex;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:15px;color:#fff;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.3);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;min-height:44px;text-align:left}
-.alt:hover{background:rgb(255 255 255/.22)}.alt b{white-space:nowrap}
-.res .note{margin:12px 0 0}
-.phead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
-#plan{margin-bottom:10px}
-.mbar{display:none}
-@media(max-width:899px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}
-.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#2a1a1a;color:#fff;font-size:15px}
-.mbar .btn{min-height:40px;padding:8px 14px}body{padding-bottom:70px}}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
-.how div{background:var(--pan);border-radius:12px;padding:14px 16px}
-.how b{display:flex;align-items:center;gap:8px;font-size:17px}.how b i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:inline-grid;place-items:center;font-size:14px;flex:none}
-.how span{color:var(--mut);font-size:14px}
-#ej{margin-bottom:28px}
+.pay{background:#1a1111;color:#fff;border-radius:18px;padding:24px;margin:28px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.pay .pr{font-size:48px;font-weight:800;color:var(--yel);line-height:1}.pay ul{margin:.5em 0 0;padding-inline-start:20px;opacity:.9}
+.ok{color:var(--g);font-weight:700}
+/* ejemplo */
 .per{display:flex;gap:14px;align-items:center;margin:4px 0 14px}
 .av{width:56px;height:56px;border-radius:50%;background:var(--yel);color:#1a1111;font-weight:800;font-size:24px;display:grid;place-items:center;flex:none}
-.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700}
-.bar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;line-height:1.1}
-.bar .a{background:var(--line);color:var(--ink)}.bar .b{background:var(--red);color:#fff}.bar .c{background:var(--yel);color:#1a1111}
+.sbar{display:flex;height:50px;border-radius:12px;overflow:hidden;font-size:13px;font-weight:700}
+.sbar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;line-height:1.15}
+.sbar .a{background:var(--line);color:var(--ink)}.sbar .b{background:var(--red);color:#fff}.sbar .c{background:var(--yel);color:#1a1111}
 .yrs{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:4px 2px 18px}
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--line)}
-.tl li{position:relative;padding:0 0 16px 46px}
-.tl li::before{content:"";position:absolute;left:7px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.tl::before{content:"";position:absolute;inset-inline-start:15px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.tl li{position:relative;padding-bottom:16px;padding-inline-start:46px}
+.tl li::before{content:"";position:absolute;inset-inline-start:7px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--card);border:4px solid var(--red)}
 .tl li.c::before{border-color:var(--yel);background:var(--yel)}
-.tl .when{font-size:13px;font-weight:700;color:var(--red2)}
-.tl h3{margin:2px 0 2px}.tl p{margin:0;color:var(--mut);font-size:15px}
-.tl .cost{display:inline-block;margin-top:4px;font-size:13px;background:var(--pan);border-radius:6px;padding:2px 8px;color:var(--ink)}
+.tl .when{font-size:13px;font-weight:700;color:var(--red2)}.tl h3{margin:2px 0}.tl p{margin:0;color:var(--mut);font-size:15px}
+.tl .cost{display:inline-block;margin-top:4px;font-size:13px;background:var(--pan);border-radius:6px;padding:2px 8px}
 .ejg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
-.tot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.tot div{background:var(--red);color:#fff;border-radius:12px;padding:12px 14px}.tot b{display:block;font-size:30px;line-height:1.1;font-stretch:80%}
-.prev{border:2px dashed var(--line);border-radius:14px;padding:14px}
-.ejmark{font-size:12px;color:var(--mut)}
-@media(min-width:900px){.ejg>div:last-child{position:sticky;top:16px}}
-@media(max-width:800px){.ejg,.how{grid-template-columns:minmax(0,1fr)}}
-@media print{header .top .btn,.row,.pay,.lock,footer,.steps{display:none!important}body{background:#fff;color:#000}.st{break-inside:avoid}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tot div{background:var(--red);color:#fff;border-radius:12px;padding:12px 14px}.tot b{display:block;font-size:28px;line-height:1.1}
+.hs{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;margin-top:6px;box-shadow:0 14px 30px rgb(0 0 0/.22)}
+.hs label{display:flex;align-items:center;font-size:20px;margin-bottom:10px}.hs .opts{margin-top:8px}.hs .opts:empty{display:none}
+.exs{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;list-style:none}.exs::-webkit-details-marker{display:none}
+details[open]>.exs .btn{display:none}details[open]>.exs{margin-bottom:14px}
+.sbs{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.sbs::before{content:"";position:absolute;inset-inline-start:21px;top:24px;bottom:24px;width:3px;background:var(--line)}
+.sbs>li{position:relative;margin:0 0 6px}
+.sbs summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:8px 0;min-height:56px}
+.sbs summary::-webkit-details-marker{display:none}
+.sbs summary b{display:block;font-size:20px;line-height:1.25}.sbs summary small{display:block;color:var(--mut);font-size:15px}
+.sbs summary::after{content:"+";margin-inline-start:auto;font-size:26px;font-weight:700;color:var(--red2);width:32px;text-align:center;flex:none}
+.sbs details[open] summary::after{content:"–"}
+.sbs .num{position:relative;z-index:1;width:45px;height:45px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex:none;border:4px solid var(--card)}
+.sbs details>.st{margin-inline-start:58px}
+@media(max-width:560px){.sbs details>.st{margin-inline-start:0}}
+@media print{.sbs details>*{display:block}}
+/* dialogos */
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:9}
+.dlg.on{display:flex}.dlg .card{max-width:520px;width:100%;margin-bottom:max(0px,env(safe-area-inset-bottom))}
+@media(min-width:700px){.dlg{align-items:center}}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.gh .lupa{margin:0;pointer-events:none}
+input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+footer{background:var(--red);color:#fff;padding:26px 0;font-size:14px}footer a{color:#fff}
+@media(max-width:820px){.hero,.rc,.ejg,.pay{grid-template-columns:minmax(0,1fr)}.ben{grid-template-columns:minmax(0,1fr)}.mock{display:none}}
+@media(max-width:560px){.stop{font-size:11px;line-height:1.2}.stop small{display:none}.dates div{font-size:12px}.dates b{font-size:14px}}
+@media print{header .bar,.row,.pay,.lock,footer,.lupa,.ans{display:none!important}.st{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-
 </head>
 <body>
-<header>
-  <div class="w">
-    <div class="top"><div class="logo"><i></i>Ruta España</div><span class="tag" style="color:#fff;opacity:.85">Guía gratuita · actualizada diciembre 2026</span></div>
-    <div class="hero">
-      <h1>¿Cuánto te falta para ser español?</h1>
-      <p class="lead">Responde unas 10 preguntas rápidas y la calculadora te dice cuántos años te faltan hasta el DNI, cuánto cuesta y cuál es tu mejor camino. Después ves el paso a paso.</p>
-    </div>
-    <div class="route">
-      <div class="stop"><b></b>Llegada<small>padrón y pruebas</small></div>
-      <div class="stop"><b></b>Papeles<small>arraigo, familia, visado</small></div>
-      <div class="stop"><b></b>Residencia<small>TIE y renovaciones</small></div>
-      <div class="stop"><b></b>Nacionalidad<small>DELE, CCSE, solicitud</small></div>
-      <div class="stop"><b></b>DNI español<small>jura y Registro Civil</small></div>
-    </div>
-  </div>
-</header>
-
-<main class="w">
-  <section class="calc" id="calc">
-    <div class="card" id="qs"></div>
-    <aside class="res" id="res"></aside>
-  </section>
-
-  <section id="plan"></section>
-
-  <section id="ej">
-    <div class="card">
-      <h2>Ejemplo: así se ve una ruta terminada</h2>
-      <div class="per"><div class="av">V</div><div><b>Valentina, 29 años, de Colombia</b><br><span class="tag">Llega a España sin papeles y consigue un contrato. Este es su camino hasta el DNI.</span></div></div>
-      <div class="bar" aria-label="Duración de cada etapa">
-        <div class="a" style="width:40%">2,4 años<br>sin papeles</div>
-        <div class="b" style="width:34%">2 años<br>residencia legal</div>
-        <div class="c" style="width:26%">1,5 años<br>trámite</div>
-      </div>
-      <div class="yrs"><span>Llega</span><span>Año 2</span><span>Año 4,4</span><span>DNI · año 6</span></div>
-      <ol class="tl">
-        <li><div class="when">Mes 0</div><h3>Se empadrona y guarda pruebas</h3><p>Padrón, tarjeta sanitaria, cursos y recibos: así demostrará sus 2 años.</p><span class="cost">0 €</span></li>
-        <li><div class="when">Mes 3 a 18</div><h3>Prepara antecedentes y cursos</h3><p>Pide el certificado en Colombia, con apostilla. Hace cursos gratuitos.</p><span class="cost">≈ 40 €</span></li>
-        <li><div class="when">Año 2</div><h3>Pide el arraigo sociolaboral</h3><p>Con un contrato de 30 h/semana. Se lo conceden en unos 3 meses.</p><span class="cost">≈ 40 € de tasa</span></li>
-        <li><div class="when">Año 2,4</div><h3>Recibe su TIE</h3><p>Ya es residente legal: desde aquí cuentan los 2 años para la nacionalidad.</p><span class="cost">≈ 16 €</span></li>
-        <li><div class="when">Año 3,4</div><h3>Renueva al permiso de 4 años</h3><p>Sin huecos, para que la residencia sea continua.</p><span class="cost">≈ 40 €</span></li>
-        <li><div class="when">Año 4</div><h3>Aprueba el CCSE</h3><p>Exenta del DELE A2 por ser de Colombia.</p><span class="cost">85 €</span></li>
-        <li><div class="when">Año 4,4</div><h3>Solicita la nacionalidad online</h3><p>Ella misma, con Cl@ve, sin abogado.</p><span class="cost">104,05 €</span></li>
-        <li class="c"><div class="when">Año 6</div><h3>Jura en el Registro Civil y saca su DNI</h3><p>Española, sin perder la nacionalidad colombiana.</p><span class="cost">≈ 12 €</span></li>
-      </ol>
-      <p class="ejmark">Ejemplo ilustrativo con una persona inventada. Los plazos reales dependen de cada oficina.</p>
-    </div>
-  </section>
-
-  <div class="note"><b>Tu privacidad.</b> No pedimos nombre, género, documento ni ningún dato personal: el género o la edad no cambian la ley, así que no los preguntamos. Tus respuestas se guardan solo en este dispositivo y no se envían a ningún sitio. Puedes borrarlas con "Empezar de nuevo".</div>
-  <div class="note warn"><b>Información orientativa, no asesoramiento legal.</b> Resumimos normas públicas (Ley de Extranjería, Reglamento RD 1155/2024, Código Civil) y enlazamos las fuentes oficiales. Cada caso es distinto y las normas cambian: antes de presentar nada, confirma en la web oficial o con un servicio gratuito de orientación (en Barcelona, el SAIER; en toda España, Cruz Roja, CEAR, Accem o Cáritas). Esta web no presenta trámites ni vende citas.</div>
-</main>
-
-<div class="mbar" id="mbar"></div>
-
-<footer>
-  <div class="w">
-    <b>Ruta España</b> · Guía informativa independiente, sin relación con la Administración.<br>
-    Fuentes: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099">RD 1155/2024 (BOE)</a> · <a href="https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/paginas/2026/proceso-regularizacion-migratoria.aspx">RD 316/2026</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763">Código Civil, art. 20‑23</a> · <a href="https://www.inclusion.gob.es/web/migraciones/">Portal de Inmigración</a> · <a href="https://www.mjusticia.gob.es/es/ciudadania/tramites/descarga-formulario-790-nacionalidad-espanola-residencia">Ministerio de Justicia</a> · <a href="https://cervantes.org/es/examenes/dele">Instituto Cervantes</a><br>
-    Contacto: <span id="mail"></span>
-  </div>
-</footer>
-
-<div class="dlg" id="dlg"><div class="card">
-  <h2>Plan completo</h2>
-  <p>Desbloquea los documentos, costes, plazos y consejos de cada paso, la lista para ir marcando y tu plan para descargar o imprimir. Pago único de <b>1,99 €</b>, sin suscripción.</p>
-  <div class="row" id="payrow"></div>
-  <div id="demo" style="display:none">
-    <p class="tag">Vista previa: el enlace de pago aún no está configurado. Usa el código de prueba para ver el plan completo.</p>
-    <div class="row"><input type="text" id="code" placeholder="Código" aria-label="Código de prueba"><button class="btn" id="codeok">Desbloquear</button></div>
-    <p id="codemsg" class="tag"></p>
-  </div>
-  <div class="row"><button class="btn g" id="dlgx">Cerrar</button></div>
-</div></div>
-
+<header><div class="w" id="hd"></div></header>
+<main class="w" id="main"></main>
+<footer><div class="w" id="ft"></div></footer>
+<div class="dlg" id="dlg"><div class="card" id="dlgc"></div></div>
+<noscript><p style="padding:20px">Activa JavaScript para usar Ruta España.</p></noscript>
 <script>
 {
-/* ====== CONFIGURACIÓN (edita solo esto) ====== */
-const CONFIG = {
-  pagoUnico: 'https://buy.stripe.com/test_28E6oH0MU0ztcN312L7Re03',            // Pega aquí tu Payment Link de Stripe (pago único 1,99 €). Redirección tras el pago: https://TU-USUARIO.github.io/ruta-espana/?pagado=1
-  precio: '1,99 €',
-  codigoPrueba: 'RUTA2027', // Solo funciona mientras pagoUnico esté vacío
-  email: 'lucho.alfarob@gmail.com'
+/* ===== Textos en 3 idiomas ===== */
+const I18N = {
+es: {
+  dir:'ltr', dec:',',
+  yrs: n => n === 1 ? 'año' : 'años',
+  ui: {
+    tag:'Guía gratuita · actualizada diciembre 2026',
+    h1:'¿Cuánto te falta para ser español?',
+    lead:'Contesta unas preguntas sencillas, de una en una. Te decimos qué camino tienes, cuánto cuesta y en qué año podrías tener tu DNI español.',
+    start:'Empezar · 1 minuto', resume:'Ver mi resultado', ex:'Ver un ejemplo',
+    ben:[['Sin registrarte','No pedimos nombre, género ni documentos'],['Normas de 2026','Con enlaces a las webs oficiales'],['Todos los pasos gratis','Plan completo opcional por 1,99 €']],
+    stops:[['Llegada','padrón'],['Papeles','arraigo, familia, visado'],['Residencia','tarjeta TIE'],['Nacionalidad','DELE, CCSE'],['DNI','jura']],
+    mock:['Ejemplo de resultado','Vía rápida','hasta tu DNI','DNI hacia'],
+    qOf:(i,n)=>`Pregunta ${i} de ${n}`, back:'Atrás', next:'Siguiente',
+    ppSearch:'Escribe tu país…', ppPop:'Los más buscados', ppNone:'No lo encontramos. Prueba con otro nombre.',
+    resK:'Tu resultado', toDni:'hasta tu DNI español', costL:'tasas y exámenes', left:'de residencia legal que te faltan', noWait:'Ya cumples',
+    light:{g:'Vía rápida: puedes empezar ya', a:'Vía posible: necesitas tiempo o un requisito', r:'Aún no hay una vía directa'},
+    best:'Tu mejor camino', chosen:'Camino elegido', alts:'Otras vías · toca para comparar',
+    dates:'Si empiezas hoy', dT:['Hoy','Papeles','Pides la nacionalidad','DNI español'],
+    ppH:'Lo que dice tu pasaporte',
+    pp:{vf:'Entras sin visado como turista (90 días)', vn:'Necesitas visado para entrar en España', ue:'Vives y trabajas solo registrándote (UE)', two:'Nacionalidad con 2 años de residencia', ten:'Nacionalidad con 10 años de residencia', noDele:'No haces el examen de español (DELE)', dele:'Necesitas el examen de español DELE A2', dual:'Puedes quedarte con tu nacionalidad', renun:'Tendrás que renunciar a tu nacionalidad'},
+    yourAns:'Tus respuestas · toca para cambiar',
+    seePlan:'Ver mi paso a paso', restart:'Empezar de nuevo',
+    none:['Aún no hay una vía directa','Con estas respuestas no vemos un camino claro. Prueba a cambiar "Trabajo o estudios", o pide ayuda gratis a un servicio de orientación.'],
+    planH:'Tu paso a paso', phase:'Fase',
+    free:'Todos los pasos son gratis. El plan completo añade los documentos, costes, plazos, una lista para marcar y la descarga.',
+    unlocked:(d,n)=>`Plan completo desbloqueado · ${d} de ${n} pasos hechos`,
+    dl:'Descargar', cp:'Copiar', pr:'Imprimir', docs:'Documentos', cost:'Coste', time:'Plazo', tip:'Consejo', src:'Fuente',
+    lock:n=>`${n} documentos, coste, plazos y consejo`, lockBtn:'Ver plan completo',
+    payH:n=>`Tienes ${n} pasos por delante. Llévalos todos resueltos.`,
+    payL:['Lista exacta de documentos de cada paso','Costes, tasas y plazos reales','Consejos para no perder la cita ni el plazo','Lista para ir marcando, descarga e impresión'],
+    once:'pago único', unlock:'Desbloquear',
+    dlgH:'Plan completo', dlgP:'Desbloquea los documentos, costes, plazos y consejos de cada paso, la lista para ir marcando y tu plan para descargar o imprimir. Pago único, sin suscripción.',
+    pay:'Pagar con tarjeta', demo:'Vista previa: el pago no está activo aquí. Usa el código de prueba.', code:'Código', codeBad:'Código no válido.', close:'Cerrar', what:'¿Qué es?',
+    privH:'Tu privacidad', priv:'No pedimos nombre, género, documentos ni datos personales: no cambian la ley. Tus respuestas se guardan solo en este dispositivo y no se envían a ningún sitio. "Empezar de nuevo" las borra.',
+    legalH:'Información orientativa, no asesoramiento legal.', legal:'Resumimos normas públicas (Ley de Extranjería, Reglamento RD 1155/2024, Código Civil) y enlazamos las fuentes oficiales. Cada caso es distinto y las normas cambian: antes de presentar nada, confírmalo en la web oficial o con un servicio gratuito (en Barcelona, el SAIER; en toda España, Cruz Roja, CEAR, Accem o Cáritas). Esta web no presenta trámites ni vende citas.',
+    foot:'Guía informativa independiente, sin relación con la Administración.', srcs:'Fuentes', contact:'Contacto',
+    copied:'Plan copiado: pégalo en Notas o WhatsApp.', cpFail:'No se pudo copiar.', dlOk:'Plan descargado.', dlFail:'No se pudo descargar aquí: usa Copiar.',
+    txt:['RUTA ESPAÑA · Mi plan','Camino','Tiempo estimado hasta el DNI','Coste aproximado','Información orientativa, no asesoramiento legal. Confírmalo siempre en la fuente oficial.'],
+    exH:'Ejemplo: así se ve una ruta terminada', exMark:'Ejemplo con una persona inventada. Los plazos reales dependen de cada oficina.'
+  },
+  Q: {
+    pp:{q:'¿Qué pasaporte tienes?', h:'Con tu pasaporte ya sabemos si necesitas visado, cuántos años te pide la nacionalidad y si puedes mantener la tuya.', g:'schengen'},
+    st:{q:'¿Dónde estás ahora y cómo?', g:'tie', o:{fuera:'Todavía vivo fuera de España', irreg:'En España, sin papeles', tur:'En España, como turista', est:'En España, con permiso de estudios', asilo:'Pedí asilo o protección', res:'Tengo tarjeta de residencia (TIE)', cad:'Mi permiso caducó o no me lo renovaron'}},
+    stUE:{q:'¿Dónde estás ahora?', g:'ue', o:{fuera:'Todavía vivo fuera de España', res:'Ya vivo en España'}},
+    t:{q:'¿Cuánto tiempo llevas en España?', h:'Para el arraigo hacen falta 2 años, y el padrón es la prueba.', g:'padron', o:{'0.5':'Menos de 1 año','1.5':'Entre 1 y 2 años','3':'Entre 2 y 5 años','6':'Más de 5 años'}},
+    l:{q:'¿Cuántos años llevas con papeles?', h:'Solo cuenta la residencia legal, seguida y sin huecos.', g:'residencia', o:{'0.5':'Menos de 1','1.5':'1 a 2','3':'2 a 5','7':'5 a 10','10':'Más de 10'}},
+    p:{q:'¿Tienes pareja?', o:{no:'No', esM:'Casado/a con un español o española', esP:'Pareja de hecho de un español o española', ue:'Pareja de alguien de la Unión Europea', res:'Pareja extranjera con papeles en España'}},
+    h:{q:'¿Tienes hijos?', o:{no:'No', es:'Un hijo o hija menor, español o de la UE', nac:'Un hijo o hija nacido en España (no español)', otro:'Otros hijos'}},
+    f:{q:'¿Tu familia tiene raíces españolas?', g:'nac', o:{no:'No', padre:'Mi padre o mi madre es español de origen y nació en España', abuelo:'Mi abuelo o mi abuela es o era español', sef:'Tengo origen sefardí acreditado'}},
+    w:{q:'¿Trabajo o estudios?', o:{contrato:'Tengo o puedo tener un contrato (20 h por semana o más)', remoto:'Trabajo en remoto para fuera (2.850 € al mes o más)', estudiar:'Quiero estudiar o hacer una formación', nada:'Por ahora nada'}},
+    c:{q:'¿Tienes antecedentes penales?', h:'Solo para saber si te cierran algún camino.', g:'antec', o:{no:'No', si:'Sí'}},
+    e:{q:'¿Qué tal hablas español?', g:'dele', o:{nativo:'Es mi idioma', bien:'Bien (nivel A2 o más)', poco:'Poco o nada'}}
+  },
+  R: {
+    opcion:['Nacionalidad por opción','Tu padre o tu madre es español de origen y nació en España: no necesitas años de residencia.'],
+    res:['Sigue con tu residencia y pide la nacionalidad'], resUE:['Residencia europea y nacionalidad'],
+    ciue:['Registro de ciudadano europeo','Como europeo, vives y trabajas aquí solo con registrarte.'],
+    fesM:['Residencia de familiar de español','Casado/a con español/a: permiso de 5 años y nacionalidad con solo 1 año de residencia.'],
+    fesP:['Residencia de familiar de español','Pareja de hecho de español/a: permiso de 5 años y puedes trabajar desde que lo pides.'],
+    fue:['Tarjeta de familiar de ciudadano UE','Tu pareja europea te da derecho a una tarjeta de 5 años.'],
+    afam:['Arraigo familiar','Eres padre o madre de un menor español o europeo: no necesitas tiempo mínimo en España.'],
+    asilo:['Protección internacional','Si te reconocen como refugiado, la nacionalidad pide 5 años en vez de 10.'],
+    a2op:['Arraigo de segunda oportunidad','Recuperas el permiso que perdiste en los últimos 2 años.'],
+    est:['De estudiante a residente','Al acabar los estudios pasas a residencia y trabajo. Ojo: el tiempo de estudiante no cuenta como residencia.'],
+    soclab:['Arraigo sociolaboral','Con 2 años en España y un contrato de 20 h por semana o más.'],
+    socform:['Arraigo socioformativo','Con 2 años en España: permiso para estudiar una formación oficial y trabajar hasta 30 h por semana.'],
+    nomES:['Nómada digital desde España','Estás aquí legalmente como turista: puedes pedirlo sin volver a tu país.'],
+    soc:['Arraigo social','Con 2 años en España y un informe de integración del ayuntamiento.'],
+    socP:['Arraigo social','Con 2 años en España y tu pareja con papeles (ingresos del 200 % del IPREM entre los dos).'],
+    trab:['Visado de trabajo','La empresa pide tu permiso y llegas ya con papeles.'],
+    nom:['Visado de nómada digital','Trabajas en remoto para fuera y vives aquí legalmente desde el primer día.'],
+    reag:['Reagrupación familiar','Tu pareja con papeles puede pedir que vengas.'],
+    estu:['Visado de estudios','Vienes a estudiar y después pasas a residencia y trabajo. El tiempo de estudiante no cuenta para la nacionalidad.']
+  },
+  resNow:'Ya tienes los años de residencia: puedes preparar la solicitud.', resLeft:x=>`Te faltan unos ${x} de residencia legal.`,
+  PH: {prep:['Prepárate desde ya','desde el primer día'], papers:['Consigue tus papeles','al cumplir 2 años en España'], keep:['Mantén tu residencia','renueva a tiempo, sin huecos'], nat:['Nacionalidad española'], opc:['Pide la nacionalidad por opción','cuando quieras'], ciue:['Regístrate como europeo','en los 3 primeros meses'], fes:['Papeles por tu pareja española','desde que llegas'], fue:['Papeles por tu pareja europea','en los 3 primeros meses'], afam:['Papeles por tu hijo o hija','sin tiempo mínimo'], asilo:['Protección internacional','lo antes posible'], a2op:['Recupera tus papeles','en los 2 años siguientes'], estc:['Cambia a residencia y trabajo','al terminar los estudios'], nomES:['Teletrabajo internacional','antes de que acaben tus 90 días'], trab:['Contrato y visado','antes de viajar'], nom:['Visado de nómada digital','desde tu país'], reag:['Reagrupación','tu pareja lo pide en España'], estu1:['Estudia en España','desde tu país'], estu2:['Pasa a residencia','al acabar los estudios']},
+  natW:x=>`tras ${x} de residencia legal`,
+  N: {
+    crim:'Con antecedentes penales casi todos los caminos se cierran (en España y en tu país, últimos 5 años). Pide que los cancelen antes de presentar nada y consulta con un servicio gratuito.',
+    dele:'Necesitarás aprobar el examen de español DELE A2: empieza ya un curso (muchos son gratis). Suele llevar de 6 a 12 meses.',
+    nativo:'Aunque hables español, del DELE A2 solo te libras por tu nacionalidad o si estudiaste la ESO o más en España.',
+    hijoNac:'Tu hijo o hija nacido en España puede pedir la nacionalidad con solo 1 año de residencia legal.',
+    sef:'La vía especial para sefardíes (Ley 12/2015) cerró en 2019. Hoy, con origen sefardí acreditado, la nacionalidad pide 2 años de residencia legal.',
+    reg:'La regularización extraordinaria de 2026 (RD 316/2026) cerró el 30 de junio de 2026. Si la pediste, sigue tu expediente.',
+    visa:'Tu pasaporte necesita visado para entrar en España: la vía más segura es venir ya con un visado (trabajo, estudios o familia).',
+    etias:'Aunque no necesites visado, comprueba antes de viajar si ya se pide la autorización ETIAS (online) y lleva billete de vuelta y dinero para tu estancia.'
+  },
+  G: {
+    padron:['Padrón','Es apuntarte como vecino en el ayuntamiento donde vives. Es gratis y demuestra desde cuándo estás en España. Puedes hacerlo aunque no tengas papeles.'],
+    nie:['NIE','Tu número de extranjero en España. Lo necesitas para casi todo: trabajar, abrir una cuenta, pagar tasas. No es un permiso: solo un número.'],
+    tie:['TIE (tarjeta de residencia)','La tarjeta con tu foto y tu huella que demuestra que vives en España legalmente. Se renueva cada pocos años.'],
+    arraigo:['Arraigo','Es la forma de conseguir papeles si ya vives en España sin permiso. Normalmente pide 2 años aquí y algo más: un contrato, familia, estudios o un informe del ayuntamiento.'],
+    dele:['DELE A2','Examen de español de nivel básico del Instituto Cervantes. Lo piden para la nacionalidad, salvo si eres de un país donde se habla español.'],
+    ccse:['CCSE','Examen tipo test de 25 preguntas sobre España: leyes, historia y cultura. Las 300 preguntas oficiales están publicadas para estudiar.'],
+    antec:['Antecedentes penales','Un certificado que dice si tienes delitos registrados. Te lo piden de tu país y de España, con apostilla y traducción si hace falta.'],
+    apost:['Apostilla','Un sello oficial que hace válido en España un papel de otro país. Se pide en tu país. Si no está en español, también hace falta traducción jurada.'],
+    iprem:['IPREM y SMI','Cifras oficiales para medir ingresos. En 2026 el salario mínimo (SMI) es 1.221 € al mes en 14 pagas. El IPREM es más bajo (unos 600 € al mes).'],
+    clave:['Cl@ve o certificado digital','Tu "llave" para hacer trámites por internet. Con ella puedes pedir la nacionalidad tú mismo, sin ir a una oficina.'],
+    regciv:['Registro Civil y jura','La oficina donde se apuntan nacimientos, bodas y nacionalidades. Allí juras o prometes respetar la Constitución y te inscriben como español.'],
+    tasa:['Tasa 790','El pago de cada trámite. Descargas un impreso 790 con un código (012, 052, 026…) y lo pagas en el banco o por internet antes de presentar.'],
+    schengen:['Visado y espacio Schengen','Schengen son 29 países europeos sin fronteras entre ellos. Con algunos pasaportes entras 90 días como turista sin visado; con otros necesitas visado antes de viajar.'],
+    ue:['Libre circulación UE','Los ciudadanos de la UE, Noruega, Islandia, Liechtenstein y Suiza viven y trabajan en España solo registrándose. Sus familias también tienen facilidades.'],
+    doble:['Doble nacionalidad','Al hacerte español normalmente renuncias a tu nacionalidad. Iberoamérica, Andorra, Filipinas, Guinea Ecuatorial, Portugal y Francia no tienen que hacerlo.'],
+    asilo:['Protección internacional','La ayuda de España a quien corre peligro en su país (asilo o refugio). Mientras se estudia tu caso estás aquí legalmente y a los 6 meses puedes trabajar.'],
+    residencia:['Residencia legal','Para la nacionalidad solo cuentan los años con permiso de residencia, seguidos y sin huecos. El tiempo sin papeles, de turista o de estudiante no cuenta.'],
+    nac:['Nacionalidad por residencia','Pedir ser español tras vivir aquí legalmente: 10 años en general, 2 si eres de Iberoamérica y otros países, 1 si estás casado con español/a, 5 si eres refugiado.']
+  },
+  EX: {
+    per:['Valentina, 29 años, pasaporte de Colombia','Llega a España sin papeles y consigue un contrato. Este es su camino hasta el DNI.'],
+    bar:[['2,4 años','sin papeles'],['2 años','residencia legal'],['1,5 años','trámite']], yrs:['Llega','Año 2','Año 4,4','DNI · año 6'],
+    tot:[['≈ 6 años','de llegada a DNI'],['≈ 340 €','en tasas y exámenes']],
+    tl:[['Mes 0','Se empadrona y guarda pruebas','Padrón, tarjeta sanitaria, cursos y recibos: así demostrará sus 2 años.','0 €'],['Mes 3 a 18','Prepara antecedentes y cursos','Pide el certificado en Colombia, con apostilla. Hace cursos gratuitos.','≈ 40 €'],['Año 2','Pide el arraigo sociolaboral','Con un contrato de 30 h por semana. Se lo conceden en unos 3 meses.','≈ 40 €'],['Año 2,4','Recibe su TIE','Ya es residente legal: desde aquí cuentan sus 2 años para la nacionalidad.','≈ 16 €'],['Año 3,4','Renueva al permiso de 4 años','Sin huecos, para que la residencia sea seguida.','≈ 40 €'],['Año 4','Aprueba el CCSE','No hace el DELE A2 por ser de Colombia.','85 €'],['Año 4,4','Pide la nacionalidad por internet','Ella misma, con Cl@ve, sin abogado.','104,05 €'],['Año 6','Jura y saca su DNI','Española, sin perder su nacionalidad colombiana.','≈ 12 €']]
+  }
+},
+
+en: {
+  dir:'ltr', dec:'.',
+  yrs: n => n === 1 ? 'year' : 'years',
+  ui: {
+    tag:'Free guide · updated December 2026',
+    h1:'How long until you become Spanish?',
+    lead:'Answer a few simple questions, one at a time. We tell you which route you have, what it costs and in which year you could get your Spanish ID (DNI).',
+    start:'Start · 1 minute', resume:'See my result', ex:'See an example',
+    ben:[['No sign-up','We never ask for your name, gender or documents'],['2026 rules','With links to official websites'],['Every step free','Optional full plan for €1.99']],
+    stops:[['Arrival','padrón'],['Papers','arraigo, family, visa'],['Residence','TIE card'],['Nationality','DELE, CCSE'],['DNI','oath']],
+    mock:['Example result','Fast route','until your DNI','DNI around'],
+    qOf:(i,n)=>`Question ${i} of ${n}`, back:'Back', next:'Next',
+    ppSearch:'Type your country…', ppPop:'Most searched', ppNone:'Not found. Try another name.',
+    resK:'Your result', toDni:'until your Spanish DNI', costL:'fees and exams', left:'of legal residence still needed', noWait:'Done',
+    light:{g:'Fast route: you can start now', a:'Possible route: you need time or a requirement', r:'No direct route yet'},
+    best:'Your best route', chosen:'Chosen route', alts:'Other routes · tap to compare',
+    dates:'If you start today', dT:['Today','Papers','Apply for nationality','Spanish DNI'],
+    ppH:'What your passport means',
+    pp:{vf:'You enter visa-free as a tourist (90 days)', vn:'You need a visa to enter Spain', ue:'You live and work just by registering (EU)', two:'Nationality after 2 years of residence', ten:'Nationality after 10 years of residence', noDele:'No Spanish language exam (DELE)', dele:'You need the DELE A2 Spanish exam', dual:'You can keep your nationality', renun:'You will have to give up your nationality'},
+    yourAns:'Your answers · tap to change',
+    seePlan:'See my step by step', restart:'Start again',
+    none:['No direct route yet','With these answers we see no clear route. Try changing "Work or studies", or ask a free advice service.'],
+    planH:'Your step by step', phase:'Stage',
+    free:'All steps are free. The full plan adds documents, costs, deadlines, a checklist and download.',
+    unlocked:(d,n)=>`Full plan unlocked · ${d} of ${n} steps done`,
+    dl:'Download', cp:'Copy', pr:'Print', docs:'Documents', cost:'Cost', time:'Time', tip:'Tip', src:'Source',
+    lock:n=>`${n} documents, cost, deadlines and tip`, lockBtn:'See full plan',
+    payH:n=>`You have ${n} steps ahead. Get them all sorted.`,
+    payL:['Exact document list for each step','Real costs, fees and deadlines','Tips so you don\'t miss an appointment or deadline','Checklist, download and print'],
+    once:'one-time payment', unlock:'Unlock',
+    dlgH:'Full plan', dlgP:'Unlock the documents, costs, deadlines and tips for every step, the checklist and your plan to download or print. One-time payment, no subscription.',
+    pay:'Pay by card', demo:'Preview: payment is not active here. Use the test code.', code:'Code', codeBad:'Invalid code.', close:'Close', what:'What is it?',
+    privH:'Your privacy', priv:'We never ask for your name, gender, documents or personal data: they don\'t change the law. Your answers stay only on this device and are not sent anywhere. "Start again" deletes them.',
+    legalH:'General information, not legal advice.', legal:'We summarise public rules (Immigration Law, Regulation RD 1155/2024, Civil Code) and link the official sources. Every case is different and rules change: before filing anything, check the official website or a free advice service (in Barcelona, SAIER; across Spain, Red Cross, CEAR, Accem or Cáritas). This site does not file applications or sell appointments.',
+    foot:'Independent information guide, not linked to the Spanish government.', srcs:'Sources', contact:'Contact',
+    copied:'Plan copied: paste it into Notes or WhatsApp.', cpFail:'Could not copy.', dlOk:'Plan downloaded.', dlFail:'Download not possible here: use Copy.',
+    txt:['RUTA ESPAÑA · My plan','Route','Estimated time to DNI','Approximate cost','General information, not legal advice. Always check the official source.'],
+    exH:'Example: what a finished route looks like', exMark:'Example with an invented person. Real times depend on each office.'
+  },
+  Q: {
+    pp:{q:'Which passport do you have?', h:'Your passport tells us whether you need a visa, how many years nationality takes and whether you can keep yours.'},
+    st:{q:'Where are you now, and with what status?', o:{fuera:'I still live outside Spain', irreg:'In Spain, without papers', tur:'In Spain, as a tourist', est:'In Spain, with a student permit', asilo:'I applied for asylum or protection', res:'I have a residence card (TIE)', cad:'My permit expired or was not renewed'}},
+    stUE:{q:'Where are you now?', o:{fuera:'I still live outside Spain', res:'I already live in Spain'}},
+    t:{q:'How long have you been in Spain?', h:'Arraigo needs 2 years, and the padrón is the proof.', o:{'0.5':'Less than 1 year','1.5':'1 to 2 years','3':'2 to 5 years','6':'More than 5 years'}},
+    l:{q:'How many years have you had papers?', h:'Only legal, continuous residence with no gaps counts.', o:{'0.5':'Less than 1','1.5':'1 to 2','3':'2 to 5','7':'5 to 10','10':'More than 10'}},
+    p:{q:'Do you have a partner?', o:{no:'No', esM:'Married to a Spanish citizen', esP:'Registered partner of a Spanish citizen', ue:'Partner of an EU citizen', res:'Foreign partner with papers in Spain'}},
+    h:{q:'Do you have children?', o:{no:'No', es:'A Spanish or EU child (under 18)', nac:'A child born in Spain (not Spanish)', otro:'Other children'}},
+    f:{q:'Does your family have Spanish roots?', o:{no:'No', padre:'My father or mother is Spanish by origin and was born in Spain', abuelo:'My grandfather or grandmother is or was Spanish', sef:'I have proven Sephardic origin'}},
+    w:{q:'Work or studies?', o:{contrato:'I have or can get a contract (20 h a week or more)', remoto:'I work remotely for abroad (€2,850 a month or more)', estudiar:'I want to study or train', nada:'Nothing for now'}},
+    c:{q:'Do you have a criminal record?', h:'Only to know whether a route is closed to you.', o:{no:'No', si:'Yes'}},
+    e:{q:'How good is your Spanish?', o:{nativo:'It is my language', bien:'Good (A2 level or higher)', poco:'Little or none'}}
+  },
+  R: {
+    opcion:['Nationality by option','Your father or mother is Spanish by origin and born in Spain: you need no years of residence.'],
+    res:['Keep your residence and apply for nationality'], resUE:['EU residence and nationality'],
+    ciue:['EU citizen registration','As a European, you live and work here just by registering.'],
+    fesM:['Residence as family of a Spaniard','Married to a Spaniard: 5-year permit and nationality after only 1 year of residence.'],
+    fesP:['Residence as family of a Spaniard','Registered partner of a Spaniard: 5-year permit and you can work from the day you apply.'],
+    fue:['EU family member card','Your EU partner gives you the right to a 5-year card.'],
+    afam:['Arraigo familiar','You are the parent of a Spanish or EU child: no minimum time in Spain needed.'],
+    asilo:['International protection','If you are recognised as a refugee, nationality needs 5 years instead of 10.'],
+    a2op:['Second-chance arraigo','You get back the permit you lost in the last 2 years.'],
+    est:['From student to resident','After your studies you move to residence and work. Careful: student time does not count as residence.'],
+    soclab:['Arraigo sociolaboral','After 2 years in Spain with a contract of 20 h a week or more.'],
+    socform:['Arraigo socioformativo','After 2 years in Spain: a permit to take official training and work up to 30 h a week.'],
+    nomES:['Digital nomad from Spain','You are here legally as a tourist: you can apply without going back home.'],
+    soc:['Arraigo social','After 2 years in Spain with an integration report from the town hall.'],
+    socP:['Arraigo social','After 2 years in Spain with your partner holding papers (200% IPREM income together).'],
+    trab:['Work visa','The company applies for your permit and you arrive with papers.'],
+    nom:['Digital nomad visa','You work remotely for abroad and live here legally from day one.'],
+    reag:['Family reunification','Your partner with papers can apply to bring you.'],
+    estu:['Student visa','You come to study, then move to residence and work. Student time does not count for nationality.']
+  },
+  resNow:'You already have the years of residence: you can prepare the application.', resLeft:x=>`About ${x} of legal residence left.`,
+  PH: {prep:['Get ready now','from day one'], papers:['Get your papers','once you reach 2 years in Spain'], keep:['Keep your residence','renew on time, no gaps'], nat:['Spanish nationality'], opc:['Apply for nationality by option','whenever you want'], ciue:['Register as a European','within the first 3 months'], fes:['Papers through your Spanish partner','from arrival'], fue:['Papers through your EU partner','within the first 3 months'], afam:['Papers through your child','no minimum time'], asilo:['International protection','as soon as possible'], a2op:['Get your papers back','within the next 2 years'], estc:['Switch to residence and work','when you finish studying'], nomES:['International remote work','before your 90 days end'], trab:['Contract and visa','before travelling'], nom:['Digital nomad visa','from your country'], reag:['Reunification','your partner applies in Spain'], estu1:['Study in Spain','from your country'], estu2:['Move to residence','after your studies']},
+  natW:x=>`after ${x} of legal residence`,
+  N: {
+    crim:'With a criminal record almost every route is closed (in Spain and your country, last 5 years). Get it cancelled before filing anything and ask a free advice service.',
+    dele:'You will need to pass the DELE A2 Spanish exam: start a course now (many are free). It usually takes 6 to 12 months.',
+    nativo:'Even if you speak Spanish, you only skip the DELE A2 because of your nationality or if you studied ESO or higher in Spain.',
+    hijoNac:'Your child born in Spain can apply for nationality after just 1 year of legal residence.',
+    sef:'The special route for Sephardic Jews (Law 12/2015) closed in 2019. Today, with proven Sephardic origin, nationality needs 2 years of legal residence.',
+    reg:'The 2026 extraordinary regularisation (RD 316/2026) closed on 30 June 2026. If you applied, follow your file.',
+    visa:'Your passport needs a visa to enter Spain: the safest route is to come with a visa (work, study or family).',
+    etias:'Even without a visa, check before travelling whether the ETIAS online authorisation is already required, and carry a return ticket and money for your stay.'
+  },
+  G: {
+    padron:['Padrón','Signing up as a resident at your local town hall. It is free and proves since when you have lived in Spain. You can do it even without papers.'],
+    nie:['NIE','Your foreigner number in Spain. You need it for almost everything: work, a bank account, paying fees. It is not a permit, just a number.'],
+    tie:['TIE (residence card)','The card with your photo and fingerprint that proves you live in Spain legally. You renew it every few years.'],
+    arraigo:['Arraigo','The way to get papers if you already live in Spain without a permit. It usually needs 2 years here plus one more thing: a contract, family, studies or a town hall report.'],
+    dele:['DELE A2','A basic-level Spanish exam by the Instituto Cervantes. Required for nationality unless you are from a Spanish-speaking country.'],
+    ccse:['CCSE','A 25-question multiple-choice test about Spain: laws, history and culture. The 300 official questions are published so you can study.'],
+    antec:['Criminal record certificate','A certificate showing whether you have any convictions. Needed from your country and from Spain, with apostille and translation if required.'],
+    apost:['Apostille','An official stamp that makes a foreign document valid in Spain. You get it in your country. If it is not in Spanish, you also need a sworn translation.'],
+    iprem:['IPREM and SMI','Official figures used to measure income. In 2026 the minimum wage (SMI) is €1,221 a month over 14 payments. IPREM is lower (about €600 a month).'],
+    clave:['Cl@ve or digital certificate','Your "key" for online government procedures. With it you can apply for nationality yourself, without going to an office.'],
+    regciv:['Civil Registry and oath','The office that records births, marriages and nationalities. There you swear or promise to respect the Constitution and are registered as Spanish.'],
+    tasa:['Fee 790','The payment for each procedure. You download a 790 form with a code (012, 052, 026…) and pay it at the bank or online before filing.'],
+    schengen:['Visa and the Schengen area','Schengen is 29 European countries with no borders between them. Some passports enter for 90 days as tourists without a visa; others need a visa before travelling.'],
+    ue:['EU free movement','Citizens of the EU, Norway, Iceland, Liechtenstein and Switzerland live and work in Spain just by registering. Their families also get easier rules.'],
+    doble:['Dual nationality','When you become Spanish you normally give up your nationality. Latin America, Andorra, the Philippines, Equatorial Guinea, Portugal and France don\'t have to.'],
+    asilo:['International protection','Spain\'s protection for people in danger in their country (asylum or refuge). While your case is studied you are here legally, and after 6 months you can work.'],
+    residencia:['Legal residence','For nationality only years with a residence permit count, in a row and with no gaps. Time without papers, as a tourist or as a student does not count.'],
+    nac:['Nationality by residence','Applying to become Spanish after living here legally: 10 years in general, 2 if you are from Latin America and some other countries, 1 if married to a Spaniard, 5 if you are a refugee.']
+  },
+  EX: {
+    per:['Valentina, 29, Colombian passport','She arrives in Spain without papers and finds a job contract. This is her route to the DNI.'],
+    bar:[['2.4 years','no papers'],['2 years','legal residence'],['1.5 years','processing']], yrs:['Arrives','Year 2','Year 4.4','DNI · year 6'],
+    tot:[['≈ 6 years','from arrival to DNI'],['≈ €340','in fees and exams']],
+    tl:[['Month 0','Registers on the padrón and keeps proof','Padrón, health card, courses and receipts: this is how she proves her 2 years.','€0'],['Months 3 to 18','Gets her criminal record and takes courses','Requests the certificate in Colombia with apostille. Takes free courses.','≈ €40'],['Year 2','Applies for arraigo sociolaboral','With a 30 h a week contract. Approved in about 3 months.','≈ €40'],['Year 2.4','Gets her TIE','She is now a legal resident: her 2 years for nationality start here.','≈ €16'],['Year 3.4','Renews to the 4-year permit','No gaps, so her residence is continuous.','≈ €40'],['Year 4','Passes the CCSE','No DELE A2 because she is Colombian.','€85'],['Year 4.4','Applies for nationality online','By herself, with Cl@ve, no lawyer.','€104.05'],['Year 6','Takes the oath and gets her DNI','Spanish, without losing her Colombian nationality.','≈ €12']]
+  },
+  P: {
+    padron:['Register at your town hall (padrón)','The padrón is your main proof of how long you have lived in Spain. Do it from day one, even without papers.',['Passport','Rental contract, or signed permission from the flat\'s holder + copy of their DNI/NIE'],'Free','Same day to 2-3 weeks depending on the city','Without a residence permit, the padrón of non-EU citizens expires every 2 years: renew it on time or you lose continuity. Ask for a "volante histórico" when you need it.'],
+    pruebas:['Keep proof that you live here','Health care, courses, receipts, money transfers, transport passes: everything with your name and a date counts.',['Health card and medical reports','Course enrolments and certificates','Money transfers, receipts, transport pass'],'Free','Ongoing','Ask for a health card: public health care is universal, even without papers. Keep everything in a folder and on your phone.'],
+    antec:['Get your criminal record certificate','Almost every permit asks for it, from your country (and wherever you lived in the last 5 years). It takes the longest: start early.',['Criminal record certificate from your country','Hague apostille or consular legalisation','Sworn translation into Spanish if not in Spanish'],'Varies: €20-100 per document (apostille + sworn translation)','2 weeks to 3 months','Check the date: it usually must be recent (issued in the last 3-6 months). Many consulates do it online.'],
+    form:['Take courses: language, welcome or training','For arraigo social without family you need an integration report; Spanish (and Catalan in Catalonia) and welcome courses help.',['Spanish/Catalan course certificates','Municipal welcome (acogida) certificate'],'Many courses are free (town hall, Red Cross, Cáritas)','3-6 months','In Barcelona the report asks for training in Spanish and Catalan (min. 45 h). Ask at SAIER or your town hall about the integration report.'],
+    aSoclab:['Arraigo sociolaboral (with a job contract)','After 2 years in Spain, with a contract of at least 20 h a week at minimum wage (or the sector rate), you can apply for your first permit.',['Form EX-10','Full passport','Historical padrón (2 years, absences under 90 days)','Criminal record','Signed contract(s), min. 20 h a week at minimum or sector wage','Company documents (up to date with tax and Social Security)'],'Fee 790-052 (approx. €40) + TIE fee','Legal deadline 3 months (in practice 2-6 months)','It can be one contract or several (also fijo discontinuo or back-to-back temporary contracts over 90 days). You get 1 year, then a 4-year permit.'],
+    aSoc:['Arraigo social (family or integration report)','After 2 years in Spain, with family who have papers here, or with an integration report from the town hall, and enough income.',['Form EX-10','Passport','2-year padrón','Criminal record','Proof of family tie with a legal resident, or integration report (INF I1)','Proof of income (approx. 100% IPREM)'],'Fee 790-052 (approx. €40) + TIE fee','3-6 months','Without family, the integration report asks for courses. With family, household income must reach 200% of IPREM.'],
+    aForm:['Arraigo socioformativo (to study)','After 2 years in Spain you get a permit to take official training (vocational, professional certificates…) and may work up to 30 h a week.',['Form EX-10','Passport','2-year padrón','Criminal record','Enrolment or pre-enrolment in valid training','INF I2 report from the town hall (valid 3 months)'],'Fee 790-052 (approx. €40) + TIE fee','12-month permit, renewable for 12 more','If the course starts later, enrol within 3 months of approval. When you finish, a minimum-wage contract moves you to a 4-year permit. If refused, you cannot reapply for 3 years.'],
+    aFam:['Arraigo familiar (parent of an EU child)','If you are the parent or guardian of a Spanish or EU child, or care for a disabled EU relative, you can apply with no minimum time in Spain.',['Form EX-10','Passport','Child\'s birth certificate and ID/passport','Proof you live together or meet your parental duties','Criminal record'],'Fee 790-052 (approx. €40) + TIE fee','5-year permit','No 2-year stay needed. Only one relative per child applies.'],
+    a2op:['Second-chance arraigo','If in the last 2 years you had a residence and work permit that you could not renew, you can get it back.',['Form EX-10','Passport','Copy of the old permit or the refusal','Criminal record','Padrón'],'Fee 790-052 (approx. €40) + TIE fee','1-year permit, then 4 years','Not valid if the permit was refused for public order or security reasons.'],
+    tie:['Fingerprints and TIE (your residence card)','Once approved, book a police appointment for fingerprints and collect your TIE: it is your ID in Spain.',['Form EX-17','Approval decision','Passport','Passport photo','Padrón','Fee 790-012 paid'],'Fee 790-012 (approx. €16-22)','Book within 1 month; collection in 30-45 days','The fingerprint appointment is the bottleneck: look early in the morning and at several police stations in your province.'],
+    renov:['Renew and move to the 4-year permit','Before your first permit expires, renew or switch to a 4-year residence and work permit. Leave no gaps: residence for nationality must be continuous.',['Form EX-01 or EX-03 depending on the case','Passport and TIE','Contract or activity, or income','Social Security contributions'],'Renewal fee + new TIE','From 60 days before to 90 days after expiry','Renew in the 60 days before. If the decision is late, your receipt keeps you legal.'],
+    larga:['Long-term residence (optional)','After 5 years of legal residence you can get long-term residence: no more renewing conditions every few years.',['Form EX-11','Passport and TIE','Income and health insurance'],'Fee 790-052 + TIE','3 months','Not required for nationality, but gives you stability if nationality takes long.'],
+    pareja:['Make your relationship official','For the family route you need a registered marriage or registered partnership (or proof of living together).',['Marriage certificate registered in the Civil Registry, or','Registered partnership, or','Proof of living together (1 year) or a child together'],'Low or free (depends on the region)','1-6 months','Nationality after 1 year needs marriage (not partnership) with 1 year together and no separation.'],
+    fES:['Residence as family of a Spaniard','Since 2025 family of Spaniards have their own permit: it lasts 5 years and you can work from the day you apply.',['Form EX-24','Passport','Proof of the relationship (marriage, partnership, birth certificate)','DNI of the Spanish relative','Income or job, and health insurance (depending on the case)'],'TIE fee','Decision in about 3 months','If your Spanish relative lived in another EU country, you may use the EU family card (EX-19).'],
+    fUE:['EU family member card','If your partner or relative is European and lives here working or with their own means, apply within 3 months of arriving.',['Form EX-19','Passport','EU registration certificate of your relative','Proof of the relationship','Proof of work or means and health insurance of the EU relative'],'Fee 790-052 (same as a DNI, approx. €12)','Decided in 3 months; 5-year card','The application receipt proves you are legal while you wait.'],
+    ciue:['EU citizen registration certificate','If you are European and will live here more than 3 months, register: you get the green NIE.',['Form EX-18','Passport or ID card','Job contract, self-employment registration, or means + health insurance'],'Fee 790-012 (approx. €12)','Appointment and issue on the same day','After 5 years you can apply for permanent residence.'],
+    vEst:['Student visa or stay','From your country, apply for a student visa at the consulate. You can work up to 30 h a week while you study.',['Admission to an authorised school','Passport','Means (approx. 100% IPREM a month)','Health insurance with no co-payments','Criminal record (adults)'],'Consular fee (varies by country) + TIE','1-3 months at the consulate','Careful: student time is a "stay", not "residence": it normally does not count for nationality. When you finish you can switch to residence and work.'],
+    vTrab:['Residence and work permit','The company in Spain applies for you; then you collect the visa at your consulate. Highly qualified people have a fast track.',['Offer and contract from the company','Passport','Criminal record','Medical certificate','Recognised degrees if the job requires them'],'Fees for employer and worker + consular fee','2-4 months','Check the shortage occupations list: if your job is on it, it is easier. Qualified professionals: the UGE fast track.'],
+    vNom:['Digital nomad visa (remote work)','To work remotely for foreign companies: you need at least 200% of the minimum wage (about €2,850 a month in 2026).',['Contract or relationship of 3+ months with a foreign company or client','University degree or 3 years\' experience','Proof of income (200% SMI)','Health insurance','Criminal record'],'Consular or UGE fee','Consulate: 1-year visa. From Spain: permit up to 3 years','The company must have existed for at least 1 year. If you are already in Spain legally (e.g. as a tourist), you can apply from here.'],
+    asilo:['Apply for international protection','If you are in danger in your country, apply for asylum as soon as possible. It is free and you are legal while it is studied.',['Passport or any ID','Your story and evidence of persecution','Police appointment (manifestación de voluntad)'],'Free','Legal deadline 6 months; in practice longer','With the red card you can work after 6 months. Ask CEAR, Accem or the Red Cross for free help.'],
+    asilo2:['If you are recognised as a refugee','With refugee status you need only 5 years of residence for nationality (instead of 10).',['Approval decision','International protection TIE'],'Free','—','Subsidiary or humanitarian protection counts as legal residence, but the period for your country applies.'],
+    opcion:['Nationality by option or origin','If your father or mother is or was Spanish by origin and born in Spain, you can opt for nationality with no residence. If it is your grandparents, you need 1 year of legal residence.',['Your birth certificate','Spanish birth certificate of your parent or grandparent','Passport'],'Free (option)','6-24 months depending on the consulate or Registry','The Democratic Memory Law route ("grandchildren\'s law") closed on 22 October 2025. If you applied in time, follow your file.'],
+    dele:['DELE A2 Spanish exam','A basic Spanish test. You skip it if you are from a Spanish-speaking country.',['Passport or NIE','Registration at a Cervantes exam centre'],'€138 (2026)','2027 sessions: 5 Mar, 2 Apr, 22 May, 9 Jul, 10 Sep, 15 Oct and 13 Nov. Results in 2-3 months','Register 1-2 months ahead: places run out. Many associations offer free preparation.'],
+    ccse:['CCSE exam (knowledge of Spain)','25 multiple-choice questions on the Constitution, culture and society. Everyone takes it, except under-18s.',['Passport or NIE','Online registration with the Cervantes'],'€85 (2027), with 2 attempts','Almost monthly (first in 2027: 28 January). Results in ~20 days','From January 2027 the CCSE 2027 handbook is used: study its 300 official questions.'],
+    nac:['Apply for nationality by residence','When you have the years of legal, continuous residence you need, apply online with the Ministry of Justice.',['Valid passport and TIE','Birth certificate with apostille and translation','Criminal record from your country and from Spain','DELE A2 and CCSE certificates (or exemption)','Historical padrón','Fee 790-026 paid'],'Fee 790-026: €104.05','Legal deadline 1 year; in practice 1-3 years','You can apply yourself online with a digital certificate or Cl@ve, no lawyer needed.'],
+    jura:['Oath, registration and DNI','Once granted, you have 180 days to take the oath at the Civil Registry and give up your previous nationality (except dual-nationality countries). Then you get your DNI.',['Approval decision','Passport and TIE','Birth certificate'],'DNI: approx. €12','180 days for the oath; registration in ~5 days','Latin America, Andorra, the Philippines, Equatorial Guinea, Portugal and France (among others) keep their nationality.'],
+    reag:['Family reunification','If your foreign partner has had papers for at least 1 year and renewed them, they can bring you. You get residence and the right to work.',['Your partner\'s application (form EX-02)','Proof of marriage or registered partnership','Your partner\'s income','Suitable housing report from the town hall','Your passport and criminal record'],'Fee 790-052 (approx. €40) + visa','3-6 months','Your partner applies in Spain; then you collect the visa at your consulate.']
+  }
+},
+
+ar: {
+  dir:'rtl', dec:'.',
+  yrs: n => n === 1 ? 'سنة' : n === 2 ? 'سنتان' : (Number.isInteger(n) && n <= 10 ? 'سنوات' : 'سنة'),
+  ui: {
+    tag:'دليل مجاني · محدَّث ديسمبر 2026',
+    h1:'كم بقي لك لتصبح إسبانيًا؟',
+    lead:'أجب عن أسئلة بسيطة، سؤالًا بعد سؤال. نخبرك بالطريق المتاح لك، وكم يكلّف، وفي أي سنة يمكنك الحصول على بطاقة الهوية الإسبانية (DNI).',
+    start:'ابدأ · دقيقة واحدة', resume:'عرض نتيجتي', ex:'شاهد مثالًا',
+    ben:[['بدون تسجيل','لا نطلب اسمك ولا جنسك ولا وثائقك'],['قوانين 2026','مع روابط للمواقع الرسمية'],['كل الخطوات مجانية','خطة كاملة اختيارية بـ 1.99 €']],
+    stops:[['الوصول','التسجيل البلدي'],['الأوراق','التجذّر، العائلة، التأشيرة'],['الإقامة','بطاقة TIE'],['الجنسية','DELE و CCSE'],['الهوية','القسم']],
+    mock:['مثال على النتيجة','طريق سريع','حتى بطاقة الهوية','الهوية حوالي'],
+    qOf:(i,n)=>`السؤال ${i} من ${n}`, back:'رجوع', next:'التالي',
+    ppSearch:'اكتب اسم بلدك…', ppPop:'الأكثر بحثًا', ppNone:'لم نجده. جرّب اسمًا آخر.',
+    resK:'نتيجتك', toDni:'حتى بطاقة الهوية الإسبانية', costL:'رسوم وامتحانات', left:'من الإقامة القانونية المتبقية', noWait:'مستوفاة',
+    light:{g:'طريق سريع: يمكنك البدء الآن', a:'طريق ممكن: تحتاج وقتًا أو شرطًا', r:'لا يوجد طريق مباشر بعد'},
+    best:'أفضل طريق لك', chosen:'الطريق المختار', alts:'طرق أخرى · اضغط للمقارنة',
+    dates:'إذا بدأت اليوم', dT:['اليوم','الأوراق','طلب الجنسية','الهوية الإسبانية'],
+    ppH:'ماذا يعني جواز سفرك',
+    pp:{vf:'تدخل بدون تأشيرة كسائح (90 يومًا)', vn:'تحتاج تأشيرة لدخول إسبانيا', ue:'تعيش وتعمل بمجرد التسجيل (الاتحاد الأوروبي)', two:'الجنسية بعد سنتين من الإقامة', ten:'الجنسية بعد 10 سنوات من الإقامة', noDele:'لا تحتاج امتحان اللغة الإسبانية (DELE)', dele:'تحتاج امتحان اللغة الإسبانية DELE A2', dual:'يمكنك الاحتفاظ بجنسيتك', renun:'عليك التخلي عن جنسيتك'},
+    yourAns:'إجاباتك · اضغط للتغيير',
+    seePlan:'عرض خطواتي', restart:'ابدأ من جديد',
+    none:['لا يوجد طريق مباشر بعد','مع هذه الإجابات لا نرى طريقًا واضحًا. جرّب تغيير «العمل أو الدراسة»، أو اطلب مساعدة مجانية من جهة إرشاد.'],
+    planH:'خطواتك', phase:'المرحلة',
+    free:'كل الخطوات مجانية. الخطة الكاملة تضيف الوثائق والتكاليف والمواعيد وقائمة للتأشير والتنزيل.',
+    unlocked:(d,n)=>`الخطة الكاملة مفتوحة · ${d} من ${n} خطوات منجزة`,
+    dl:'تنزيل', cp:'نسخ', pr:'طباعة', docs:'الوثائق', cost:'التكلفة', time:'المدة', tip:'نصيحة', src:'المصدر',
+    lock:n=>`${n} وثائق، التكلفة، المواعيد والنصيحة`, lockBtn:'عرض الخطة الكاملة',
+    payH:n=>`أمامك ${n} خطوة. أنجزها كلها بسهولة.`,
+    payL:['قائمة دقيقة بوثائق كل خطوة','التكاليف والرسوم والمواعيد الحقيقية','نصائح حتى لا يفوتك موعد ولا مهلة','قائمة للتأشير وتنزيل وطباعة'],
+    once:'دفعة واحدة', unlock:'افتح الخطة',
+    dlgH:'الخطة الكاملة', dlgP:'افتح الوثائق والتكاليف والمواعيد والنصائح لكل خطوة، والقائمة للتأشير، وخطتك للتنزيل أو الطباعة. دفعة واحدة، بدون اشتراك.',
+    pay:'ادفع بالبطاقة', demo:'معاينة: الدفع غير مفعّل هنا. استخدم رمز التجربة.', code:'الرمز', codeBad:'رمز غير صحيح.', close:'إغلاق', what:'ما هذا؟',
+    privH:'خصوصيتك', priv:'لا نطلب اسمك ولا جنسك ولا وثائقك ولا أي بيانات شخصية: لا تغيّر القانون. إجاباتك تبقى على هذا الجهاز فقط ولا تُرسل إلى أي مكان. «ابدأ من جديد» يحذفها.',
+    legalH:'معلومات إرشادية، وليست استشارة قانونية.', legal:'نلخّص قواعد عامة (قانون الأجانب، اللائحة RD 1155/2024، القانون المدني) ونضع روابط المصادر الرسمية. كل حالة مختلفة والقوانين تتغير: قبل تقديم أي شيء، تأكد من الموقع الرسمي أو من جهة إرشاد مجانية (في برشلونة SAIER؛ وفي كل إسبانيا الصليب الأحمر، CEAR، Accem أو كاريتاس). هذا الموقع لا يقدّم طلبات ولا يبيع مواعيد.',
+    foot:'دليل معلومات مستقل، لا علاقة له بالإدارة الإسبانية.', srcs:'المصادر', contact:'التواصل',
+    copied:'تم نسخ الخطة: الصقها في الملاحظات أو واتساب.', cpFail:'تعذّر النسخ.', dlOk:'تم تنزيل الخطة.', dlFail:'التنزيل غير ممكن هنا: استخدم النسخ.',
+    txt:['RUTA ESPAÑA · خطتي','الطريق','الوقت المقدَّر حتى الهوية','التكلفة التقريبية','معلومات إرشادية، وليست استشارة قانونية. تأكد دائمًا من المصدر الرسمي.'],
+    exH:'مثال: هكذا يبدو طريق مكتمل', exMark:'مثال بشخص متخيَّل. المدد الحقيقية تختلف حسب كل مكتب.'
+  },
+  Q: {
+    pp:{q:'ما هو جواز سفرك؟', h:'من جواز سفرك نعرف إن كنت تحتاج تأشيرة، وكم سنة تتطلب الجنسية، وهل يمكنك الاحتفاظ بجنسيتك.'},
+    st:{q:'أين أنت الآن وما وضعك؟', o:{fuera:'ما زلت أعيش خارج إسبانيا', irreg:'في إسبانيا، بدون أوراق', tur:'في إسبانيا، كسائح', est:'في إسبانيا، بتصريح دراسة', asilo:'طلبت اللجوء أو الحماية', res:'لدي بطاقة إقامة (TIE)', cad:'انتهى تصريحي أو لم يُجدَّد'}},
+    stUE:{q:'أين أنت الآن؟', o:{fuera:'ما زلت أعيش خارج إسبانيا', res:'أعيش في إسبانيا'}},
+    t:{q:'منذ متى وأنت في إسبانيا؟', h:'التجذّر يتطلب سنتين، والتسجيل البلدي هو الدليل.', o:{'0.5':'أقل من سنة','1.5':'من سنة إلى سنتين','3':'من 2 إلى 5 سنوات','6':'أكثر من 5 سنوات'}},
+    l:{q:'كم سنة لديك أوراق؟', h:'تُحسب فقط الإقامة القانونية المتواصلة بدون انقطاع.', o:{'0.5':'أقل من سنة','1.5':'من 1 إلى 2','3':'من 2 إلى 5','7':'من 5 إلى 10','10':'أكثر من 10'}},
+    p:{q:'هل لديك شريك حياة؟', o:{no:'لا', esM:'متزوج/ة من مواطن/ة إسباني/ة', esP:'شريك مسجَّل لمواطن/ة إسباني/ة', ue:'شريك لمواطن من الاتحاد الأوروبي', res:'شريك أجنبي لديه أوراق في إسبانيا'}},
+    h:{q:'هل لديك أطفال؟', o:{no:'لا', es:'طفل قاصر إسباني أو أوروبي', nac:'طفل وُلد في إسبانيا (ليس إسبانيًا)', otro:'أطفال آخرون'}},
+    f:{q:'هل لعائلتك جذور إسبانية؟', o:{no:'لا', padre:'أبي أو أمي إسباني بالأصل ووُلد في إسبانيا', abuelo:'جدي أو جدتي إسباني/ة', sef:'لدي أصل سفاردي مُثبت'}},
+    w:{q:'العمل أو الدراسة؟', o:{contrato:'لدي أو يمكنني الحصول على عقد (20 ساعة أسبوعيًا أو أكثر)', remoto:'أعمل عن بُعد لجهات خارجية (2850 € شهريًا أو أكثر)', estudiar:'أريد الدراسة أو التكوين', nada:'لا شيء حاليًا'}},
+    c:{q:'هل لديك سوابق عدلية؟', h:'فقط لمعرفة إن كانت تغلق أمامك طريقًا ما.', o:{no:'لا', si:'نعم'}},
+    e:{q:'ما مستواك في الإسبانية؟', o:{nativo:'هي لغتي', bien:'جيد (مستوى A2 أو أعلى)', poco:'قليل أو لا شيء'}}
+  },
+  R: {
+    opcion:['الجنسية بالاختيار','أبوك أو أمك إسباني بالأصل ومولود في إسبانيا: لا تحتاج سنوات إقامة.'],
+    res:['واصل إقامتك واطلب الجنسية'], resUE:['الإقامة الأوروبية والجنسية'],
+    ciue:['تسجيل مواطن أوروبي','كأوروبي، تعيش وتعمل هنا بمجرد التسجيل.'],
+    fesM:['إقامة فرد من عائلة مواطن إسباني','متزوج من إسباني/ة: تصريح 5 سنوات والجنسية بعد سنة واحدة فقط من الإقامة.'],
+    fesP:['إقامة فرد من عائلة مواطن إسباني','شريك مسجَّل لإسباني/ة: تصريح 5 سنوات ويمكنك العمل من يوم الطلب.'],
+    fue:['بطاقة فرد عائلة مواطن أوروبي','شريكك الأوروبي يمنحك الحق في بطاقة لمدة 5 سنوات.'],
+    afam:['التجذّر العائلي','أنت أب أو أم لقاصر إسباني أو أوروبي: لا تحتاج مدة دنيا في إسبانيا.'],
+    asilo:['الحماية الدولية','إذا اعتُرف بك لاجئًا، تتطلب الجنسية 5 سنوات بدل 10.'],
+    a2op:['تجذّر الفرصة الثانية','تستعيد التصريح الذي فقدته خلال آخر سنتين.'],
+    est:['من طالب إلى مقيم','بعد الدراسة تنتقل إلى الإقامة والعمل. انتبه: فترة الدراسة لا تُحسب إقامة.'],
+    soclab:['التجذّر الاجتماعي العملي','بعد سنتين في إسبانيا وعقد عمل 20 ساعة أسبوعيًا أو أكثر.'],
+    socform:['التجذّر التكويني','بعد سنتين في إسبانيا: تصريح لدراسة تكوين رسمي والعمل حتى 30 ساعة أسبوعيًا.'],
+    nomES:['الرحّالة الرقمي من إسبانيا','أنت هنا بشكل قانوني كسائح: يمكنك الطلب دون العودة إلى بلدك.'],
+    soc:['التجذّر الاجتماعي','بعد سنتين في إسبانيا وتقرير اندماج من البلدية.'],
+    socP:['التجذّر الاجتماعي','بعد سنتين في إسبانيا وشريكك لديه أوراق (دخل 200% من IPREM معًا).'],
+    trab:['تأشيرة العمل','الشركة تطلب تصريحك وتصل وأوراقك جاهزة.'],
+    nom:['تأشيرة الرحّالة الرقمي','تعمل عن بُعد لجهات خارجية وتعيش هنا قانونيًا من اليوم الأول.'],
+    reag:['لمّ الشمل العائلي','شريكك الذي لديه أوراق يمكنه طلب قدومك.'],
+    estu:['تأشيرة الدراسة','تأتي للدراسة ثم تنتقل إلى الإقامة والعمل. فترة الدراسة لا تُحسب للجنسية.']
+  },
+  resNow:'لديك سنوات الإقامة المطلوبة: يمكنك تحضير الطلب.', resLeft:x=>`تبقّى لك حوالي ${x} من الإقامة القانونية.`,
+  PH: {prep:['استعد من الآن','من اليوم الأول'], papers:['احصل على أوراقك','عند إتمام سنتين في إسبانيا'], keep:['حافظ على إقامتك','جدّد في الوقت، بدون انقطاع'], nat:['الجنسية الإسبانية'], opc:['اطلب الجنسية بالاختيار','متى شئت'], ciue:['سجّل كمواطن أوروبي','خلال الأشهر الثلاثة الأولى'], fes:['أوراق عبر شريكك الإسباني','منذ وصولك'], fue:['أوراق عبر شريكك الأوروبي','خلال الأشهر الثلاثة الأولى'], afam:['أوراق عبر طفلك','بدون مدة دنيا'], asilo:['الحماية الدولية','في أسرع وقت'], a2op:['استعد أوراقك','خلال السنتين التاليتين'], estc:['انتقل إلى الإقامة والعمل','عند إنهاء الدراسة'], nomES:['العمل الدولي عن بُعد','قبل انتهاء أيامك التسعين'], trab:['العقد والتأشيرة','قبل السفر'], nom:['تأشيرة الرحّالة الرقمي','من بلدك'], reag:['لمّ الشمل','يقدّم شريكك الطلب في إسبانيا'], estu1:['ادرس في إسبانيا','من بلدك'], estu2:['انتقل إلى الإقامة','بعد الدراسة']},
+  natW:x=>`بعد ${x} من الإقامة القانونية`,
+  N: {
+    crim:'مع وجود سوابق عدلية تُغلق تقريبًا كل الطرق (في إسبانيا وفي بلدك، آخر 5 سنوات). اطلب شطبها قبل تقديم أي شيء واستشر جهة مجانية.',
+    dele:'ستحتاج إلى اجتياز امتحان الإسبانية DELE A2: ابدأ دورة الآن (كثير منها مجاني). يستغرق عادةً من 6 إلى 12 شهرًا.',
+    nativo:'حتى لو كنت تتحدث الإسبانية، لا تُعفى من DELE A2 إلا بسبب جنسيتك أو إذا درست ESO أو أعلى في إسبانيا.',
+    hijoNac:'طفلك المولود في إسبانيا يمكنه طلب الجنسية بعد سنة واحدة فقط من الإقامة القانونية.',
+    sef:'المسار الخاص بالسفارديم (قانون 12/2015) أُغلق في 2019. اليوم، مع أصل سفاردي مُثبت، تتطلب الجنسية سنتين من الإقامة القانونية.',
+    reg:'التسوية الاستثنائية لعام 2026 (RD 316/2026) أُغلقت في 30 يونيو 2026. إذا قدّمت طلبًا، تابع ملفك.',
+    visa:'جواز سفرك يحتاج تأشيرة لدخول إسبانيا: الطريق الأكثر أمانًا هو المجيء بتأشيرة (عمل أو دراسة أو عائلة).',
+    etias:'حتى بدون تأشيرة، تحقّق قبل السفر إن كان تصريح ETIAS الإلكتروني مطلوبًا، واحمل تذكرة عودة ومالًا لإقامتك.'
+  },
+  G: {
+    padron:['التسجيل البلدي (Padrón)','هو تسجيلك كساكن في بلدية المكان الذي تعيش فيه. مجاني ويثبت منذ متى وأنت في إسبانيا. يمكنك القيام به حتى بدون أوراق.'],
+    nie:['رقم الأجنبي (NIE)','رقمك كأجنبي في إسبانيا. تحتاجه لكل شيء تقريبًا: العمل، فتح حساب، دفع الرسوم. ليس تصريحًا، بل مجرد رقم.'],
+    tie:['بطاقة الإقامة (TIE)','البطاقة التي تحمل صورتك وبصمتك وتثبت أنك تعيش في إسبانيا بشكل قانوني. تُجدَّد كل بضع سنوات.'],
+    arraigo:['التجذّر (Arraigo)','طريق الحصول على الأوراق إذا كنت تعيش في إسبانيا بدون تصريح. يتطلب عادةً سنتين هنا وشرطًا آخر: عقد عمل أو عائلة أو دراسة أو تقرير من البلدية.'],
+    dele:['امتحان DELE A2','امتحان لغة إسبانية بمستوى أساسي من معهد ثربانتس. مطلوب للجنسية، إلا إذا كنت من بلد ناطق بالإسبانية.'],
+    ccse:['امتحان CCSE','اختبار من 25 سؤالًا اختيار من متعدد عن إسبانيا: القوانين والتاريخ والثقافة. الأسئلة الرسمية الـ 300 منشورة للدراسة.'],
+    antec:['شهادة السوابق العدلية','شهادة تُبيّن إن كانت لديك أحكام جنائية. تُطلب من بلدك ومن إسبانيا، مع الأبوستيل والترجمة عند الحاجة.'],
+    apost:['الأبوستيل (Apostilla)','ختم رسمي يجعل وثيقة من بلد آخر صالحة في إسبانيا. يُطلب في بلدك. إذا لم تكن بالإسبانية، تحتاج أيضًا ترجمة محلّفة.'],
+    iprem:['IPREM و SMI','أرقام رسمية لقياس الدخل. في 2026 الحد الأدنى للأجور (SMI) هو 1221 € شهريًا على 14 دفعة. و IPREM أقل (حوالي 600 € شهريًا).'],
+    clave:['Cl@ve أو الشهادة الرقمية','«مفتاحك» لإجراء المعاملات عبر الإنترنت. بها يمكنك طلب الجنسية بنفسك دون الذهاب إلى مكتب.'],
+    regciv:['السجل المدني والقسم','المكتب الذي تُسجَّل فيه الولادات والزيجات والجنسيات. هناك تقسم أو تتعهد باحترام الدستور وتُسجَّل كإسباني.'],
+    tasa:['الرسم 790','دفع رسوم كل إجراء. تنزّل استمارة 790 برمز (012، 052، 026…) وتدفعها في البنك أو عبر الإنترنت قبل التقديم.'],
+    schengen:['التأشيرة وفضاء شنغن','شنغن هو 29 بلدًا أوروبيًا بدون حدود بينها. بعض الجوازات تدخل 90 يومًا كسائح بدون تأشيرة؛ وأخرى تحتاج تأشيرة قبل السفر.'],
+    ue:['حرية التنقل الأوروبية','مواطنو الاتحاد الأوروبي والنرويج وأيسلندا وليختنشتاين وسويسرا يعيشون ويعملون في إسبانيا بمجرد التسجيل، ولعائلاتهم تسهيلات أيضًا.'],
+    doble:['الجنسية المزدوجة','عند الحصول على الجنسية الإسبانية تتخلى عادةً عن جنسيتك. دول أمريكا اللاتينية وأندورا والفلبين وغينيا الاستوائية والبرتغال وفرنسا لا يلزمها ذلك.'],
+    asilo:['الحماية الدولية','حماية إسبانيا لمن يتعرض للخطر في بلده (لجوء). أثناء دراسة حالتك تكون هنا بشكل قانوني، وبعد 6 أشهر يمكنك العمل.'],
+    residencia:['الإقامة القانونية','للجنسية تُحسب فقط السنوات بتصريح إقامة، متتالية وبدون انقطاع. الوقت بدون أوراق أو كسائح أو كطالب لا يُحسب.'],
+    nac:['الجنسية بالإقامة','طلب أن تصبح إسبانيًا بعد العيش هنا قانونيًا: 10 سنوات عمومًا، سنتان لأمريكا اللاتينية وبعض الدول، سنة إذا كنت متزوجًا من إسباني/ة، 5 إذا كنت لاجئًا.']
+  },
+  EX: {
+    per:['فالنتينا، 29 سنة، جواز سفر كولومبي','تصل إلى إسبانيا بدون أوراق وتحصل على عقد عمل. هذا طريقها حتى بطاقة الهوية.'],
+    bar:[['2.4 سنة','بدون أوراق'],['سنتان','إقامة قانونية'],['1.5 سنة','إجراءات']], yrs:['الوصول','السنة 2','السنة 4.4','الهوية · السنة 6'],
+    tot:[['≈ 6 سنوات','من الوصول إلى الهوية'],['≈ 340 €','رسوم وامتحانات']],
+    tl:[['الشهر 0','تسجّل في البلدية وتحتفظ بالأدلة','التسجيل البلدي، البطاقة الصحية، الدورات والإيصالات: هكذا تُثبت سنتيها.','0 €'],['الأشهر 3 إلى 18','تجهّز السوابق العدلية والدورات','تطلب الشهادة من كولومبيا مع الأبوستيل. تأخذ دورات مجانية.','≈ 40 €'],['السنة 2','تطلب التجذّر الاجتماعي العملي','بعقد 30 ساعة أسبوعيًا. تحصل على الموافقة خلال 3 أشهر تقريبًا.','≈ 40 €'],['السنة 2.4','تستلم بطاقة الإقامة','أصبحت مقيمة قانونية: من هنا تبدأ سنتاها للجنسية.','≈ 16 €'],['السنة 3.4','تجدّد إلى تصريح 4 سنوات','بدون انقطاع، لتبقى الإقامة متواصلة.','≈ 40 €'],['السنة 4','تنجح في امتحان CCSE','لا تحتاج DELE A2 لأنها كولومبية.','85 €'],['السنة 4.4','تطلب الجنسية عبر الإنترنت','بنفسها، عبر Cl@ve، بدون محامٍ.','104.05 €'],['السنة 6','تؤدي القسم وتستخرج بطاقة الهوية','إسبانية، دون أن تفقد جنسيتها الكولومبية.','≈ 12 €']]
+  },
+  P: {
+    padron:['سجّل في البلدية (Padrón)','التسجيل البلدي هو دليلك الأساسي على مدة إقامتك في إسبانيا. قم به من اليوم الأول، حتى بدون أوراق.',['جواز السفر','عقد الإيجار، أو إذن موقّع من صاحب الشقة مع نسخة من هويته (DNI/NIE)'],'مجاني','من نفس اليوم إلى 2-3 أسابيع حسب المدينة','بدون تصريح إقامة، ينتهي تسجيل غير الأوروبيين كل سنتين: جدّده في الوقت وإلا فقدت الاستمرارية. اطلب «volante histórico» عند الحاجة.'],
+    pruebas:['احتفظ بأدلة على أنك تعيش هنا','الرعاية الصحية، الدورات، الإيصالات، تحويلات المال، بطاقات النقل: كل ما يحمل اسمك وتاريخًا يُحسب.',['البطاقة الصحية والتقارير الطبية','تسجيلات وشهادات الدورات','تحويلات مالية وإيصالات وبطاقة النقل'],'مجاني','بشكل مستمر','اطلب البطاقة الصحية: الرعاية الصحية العامة للجميع حتى بدون أوراق. احفظ كل شيء في ملف وعلى هاتفك.'],
+    antec:['اطلب شهادة السوابق العدلية','تطلبها كل التصاريح تقريبًا، من بلدك (ومن البلدان التي عشت فيها آخر 5 سنوات). هي الأبطأ: ابدأ مبكرًا.',['شهادة السوابق العدلية من بلدك','أبوستيل لاهاي أو تصديق القنصلية','ترجمة محلّفة إلى الإسبانية إن لم تكن بالإسبانية'],'متغيّر: 20-100 € لكل وثيقة (أبوستيل + ترجمة)','من أسبوعين إلى 3 أشهر','تحقّق من التاريخ: يُطلب عادةً أن تكون حديثة (آخر 3-6 أشهر). كثير من القنصليات تصدرها عبر الإنترنت.'],
+    form:['خذ دورات: اللغة والاستقبال والتكوين','للتجذّر الاجتماعي بدون عائلة تحتاج تقرير اندماج؛ دورات الإسبانية (والكتالونية في كتالونيا) والاستقبال تساعدك.',['شهادات دورات الإسبانية/الكتالونية','شهادة الاستقبال البلدية (acogida)'],'كثير من الدورات مجانية (البلدية، الصليب الأحمر، كاريتاس)','3-6 أشهر','في برشلونة يطلب التقرير تكوينًا بالإسبانية والكتالونية (45 ساعة على الأقل). اسأل في SAIER أو في بلديتك.'],
+    aSoclab:['التجذّر الاجتماعي العملي (بعقد عمل)','بعد سنتين في إسبانيا وعقد لا يقل عن 20 ساعة أسبوعيًا بالحد الأدنى للأجور، يمكنك طلب أول تصريح.',['استمارة EX-10','جواز السفر كاملًا','سجل البلدية التاريخي (سنتان، غياب أقل من 90 يومًا)','السوابق العدلية','عقد أو عقود موقّعة 20 ساعة أسبوعيًا على الأقل','وثائق الشركة (منتظمة مع الضرائب والضمان الاجتماعي)'],'رسم 790-052 (حوالي 40 €) + رسم البطاقة','المهلة القانونية 3 أشهر (عمليًا 2-6 أشهر)','يمكن أن يكون عقدًا واحدًا أو عدة عقود. تحصل على سنة ثم تصريح لـ 4 سنوات.'],
+    aSoc:['التجذّر الاجتماعي (عائلة أو تقرير اندماج)','بعد سنتين في إسبانيا، مع عائلة لديها أوراق هنا أو بتقرير اندماج من البلدية، ودخل كافٍ.',['استمارة EX-10','جواز السفر','سجل البلدية لسنتين','السوابق العدلية','إثبات القرابة مع مقيم قانوني، أو تقرير اندماج (INF I1)','إثبات الدخل (حوالي 100% من IPREM)'],'رسم 790-052 (حوالي 40 €) + رسم البطاقة','3-6 أشهر','بدون عائلة يطلب التقرير دورات. مع العائلة، يجب أن يصل دخل الأسرة إلى 200% من IPREM.'],
+    aForm:['التجذّر التكويني (للدراسة)','بعد سنتين في إسبانيا تحصل على تصريح لدراسة تكوين رسمي ويمكنك العمل حتى 30 ساعة أسبوعيًا.',['استمارة EX-10','جواز السفر','سجل البلدية لسنتين','السوابق العدلية','تسجيل أو تسجيل مسبق في تكوين معتمد','تقرير INF I2 من البلدية (صالح 3 أشهر)'],'رسم 790-052 (حوالي 40 €) + رسم البطاقة','تصريح 12 شهرًا، قابل للتمديد 12 شهرًا','عند الانتهاء، بعقد بالحد الأدنى للأجور تنتقل إلى تصريح 4 سنوات. إذا رُفض، لا يمكنك إعادة الطلب قبل 3 سنوات.'],
+    aFam:['التجذّر العائلي (أب أو أم لطفل أوروبي)','إذا كنت أبًا أو أمًا لقاصر إسباني أو أوروبي، أو ترعى قريبًا أوروبيًا من ذوي الإعاقة، يمكنك الطلب بدون مدة دنيا.',['استمارة EX-10','جواز السفر','شهادة ميلاد الطفل وهويته','إثبات السكن معه أو أداء واجباتك كوالد','السوابق العدلية'],'رسم 790-052 (حوالي 40 €) + رسم البطاقة','تصريح لـ 5 سنوات','لا يُشترط سنتان من الإقامة. يتقدّم فرد واحد فقط عن كل طفل.'],
+    a2op:['تجذّر الفرصة الثانية','إذا كان لديك خلال آخر سنتين تصريح إقامة وعمل لم تستطع تجديده، يمكنك استعادته.',['استمارة EX-10','جواز السفر','نسخة من التصريح السابق أو قرار الرفض','السوابق العدلية','التسجيل البلدي'],'رسم 790-052 (حوالي 40 €) + رسم البطاقة','تصريح سنة، ثم 4 سنوات','لا ينطبق إذا رُفض التصريح لأسباب تتعلق بالنظام العام أو الأمن.'],
+    tie:['البصمات وبطاقة الإقامة (TIE)','بعد الموافقة، احجز موعدًا مع الشرطة للبصمات واستلم بطاقتك: هي هويتك في إسبانيا.',['استمارة EX-17','قرار الموافقة','جواز السفر','صورة شخصية','التسجيل البلدي','رسم 790-012 مدفوع'],'رسم 790-012 (حوالي 16-22 €)','احجز خلال شهر؛ الاستلام خلال 30-45 يومًا','موعد البصمات هو العائق الأكبر: ابحث في الصباح الباكر وفي عدة مراكز شرطة في مقاطعتك.'],
+    renov:['جدّد وانتقل إلى تصريح 4 سنوات','قبل انتهاء تصريحك الأول، جدّد أو انتقل إلى إقامة وعمل لـ 4 سنوات. لا تترك انقطاعًا: يجب أن تكون الإقامة متواصلة للجنسية.',['استمارة EX-01 أو EX-03 حسب الحالة','جواز السفر وبطاقة الإقامة','عقد أو نشاط، أو موارد مالية','اشتراكات الضمان الاجتماعي'],'رسم التجديد + بطاقة جديدة','من 60 يومًا قبل الانتهاء إلى 90 يومًا بعده','جدّد خلال الستين يومًا السابقة. إذا تأخر القرار، يبقيك الإيصال في وضع قانوني.'],
+    larga:['إقامة طويلة الأمد (اختيارية)','بعد 5 سنوات من الإقامة القانونية يمكنك طلب الإقامة طويلة الأمد: لا حاجة لتجديد الشروط كل بضع سنوات.',['استمارة EX-11','جواز السفر وبطاقة الإقامة','موارد مالية وتأمين صحي'],'رسم 790-052 + البطاقة','3 أشهر','ليست ضرورية للجنسية، لكنها تمنحك استقرارًا إذا تأخرت الجنسية.'],
+    pareja:['وثّق علاقتك رسميًا','للطريق العائلي تحتاج زواجًا مسجّلًا أو شراكة مسجّلة (أو أدلة على العيش المشترك).',['عقد زواج مسجّل في السجل المدني، أو','تسجيل الشراكة (pareja de hecho)، أو','أدلة على العيش المشترك (سنة) أو طفل مشترك'],'منخفض أو مجاني (حسب المنطقة)','1-6 أشهر','الجنسية بعد سنة واحدة تتطلب زواجًا (لا شراكة) مع سنة من العيش المشترك وبدون انفصال.'],
+    fES:['إقامة فرد من عائلة مواطن إسباني','منذ 2025 لأفراد عائلات الإسبان تصريح خاص: مدته 5 سنوات ويسمح بالعمل من يوم الطلب.',['استمارة EX-24','جواز السفر','إثبات القرابة (زواج، شراكة، شهادة ميلاد)','هوية القريب الإسباني (DNI)','دخل أو عمل، وتأمين صحي (حسب الحالة)'],'رسم البطاقة','القرار خلال 3 أشهر تقريبًا','إذا عاش قريبك الإسباني في بلد أوروبي آخر، قد تستخدم بطاقة عائلة المواطن الأوروبي (EX-19).'],
+    fUE:['بطاقة فرد عائلة مواطن أوروبي','إذا كان شريكك أو قريبك أوروبيًا ويعيش هنا ويعمل أو لديه موارد، اطلب البطاقة خلال 3 أشهر من وصولك.',['استمارة EX-19','جواز السفر','شهادة تسجيل قريبك الأوروبي','إثبات القرابة','إثبات عمل أو موارد وتأمين صحي للقريب الأوروبي'],'رسم 790-052 (حوالي 12 €)','القرار خلال 3 أشهر؛ بطاقة لـ 5 سنوات','إيصال الطلب يثبت أنك في وضع قانوني أثناء الانتظار.'],
+    ciue:['شهادة تسجيل مواطن أوروبي','إذا كنت أوروبيًا وستعيش هنا أكثر من 3 أشهر، سجّل نفسك: تحصل على الرقم الأخضر (NIE).',['استمارة EX-18','جواز السفر أو بطاقة الهوية','عقد عمل أو تسجيل كعامل حر، أو موارد + تأمين صحي'],'رسم 790-012 (حوالي 12 €)','الموعد والإصدار في نفس اليوم','بعد 5 سنوات يمكنك طلب الإقامة الدائمة.'],
+    vEst:['تأشيرة أو إقامة دراسية','من بلدك، اطلب تأشيرة الدراسة من القنصلية. يمكنك العمل حتى 30 ساعة أسبوعيًا مع الدراسة.',['قبول في مؤسسة معتمدة','جواز السفر','موارد مالية (حوالي 100% من IPREM شهريًا)','تأمين صحي بدون مساهمات','السوابق العدلية (للبالغين)'],'رسم القنصلية (حسب البلد) + البطاقة','1-3 أشهر في القنصلية','انتبه: فترة الدراسة لا تُحسب عادةً للجنسية. بعد الانتهاء يمكنك الانتقال إلى الإقامة والعمل.'],
+    vTrab:['تصريح الإقامة والعمل','الشركة في إسبانيا تقدّم الطلب عنك؛ ثم تستلم التأشيرة من قنصليتك. للمؤهلين تأهيلًا عاليًا مسار سريع.',['عرض وعقد من الشركة','جواز السفر','السوابق العدلية','شهادة طبية','الشهادات المعادلة إذا تطلبتها المهنة'],'رسوم على الشركة والعامل + رسم القنصلية','2-4 أشهر','راجع قائمة المهن صعبة التغطية: إذا كانت مهنتك فيها فالأمر أسهل.'],
+    vNom:['تأشيرة الرحّالة الرقمي (العمل عن بُعد)','للعمل عن بُعد لشركات أجنبية: تحتاج دخلًا لا يقل عن 200% من الحد الأدنى للأجور (حوالي 2850 € شهريًا في 2026).',['عقد أو علاقة لا تقل عن 3 أشهر مع شركة أو عميل أجنبي','شهادة جامعية أو 3 سنوات خبرة','إثبات الدخل (200% من SMI)','تأمين صحي','السوابق العدلية'],'رسم القنصلية أو UGE','القنصلية: تأشيرة سنة. من إسبانيا: تصريح حتى 3 سنوات','يجب أن تكون الشركة قائمة منذ سنة على الأقل. إذا كنت في إسبانيا بشكل قانوني (كسائح مثلًا)، يمكنك الطلب من هنا.'],
+    asilo:['اطلب الحماية الدولية','إذا كنت في خطر في بلدك، اطلب اللجوء في أسرع وقت. الطلب مجاني وتكون في وضع قانوني أثناء دراسته.',['جواز السفر أو أي وثيقة هوية','قصتك وأدلة الاضطهاد','موعد مع الشرطة (manifestación de voluntad)'],'مجاني','المهلة القانونية 6 أشهر؛ عمليًا أطول','بالبطاقة الحمراء يمكنك العمل بعد 6 أشهر. اطلب مساعدة مجانية من CEAR أو Accem أو الصليب الأحمر.'],
+    asilo2:['إذا اعتُرف بك لاجئًا','مع صفة اللاجئ تحتاج 5 سنوات فقط من الإقامة للجنسية (بدل 10).',['قرار الموافقة','بطاقة الحماية الدولية'],'مجاني','—','الحماية الفرعية أو الإنسانية تُحسب إقامة قانونية، لكن تُطبَّق مدة بلدك.'],
+    opcion:['الجنسية بالاختيار أو بالأصل','إذا كان أبوك أو أمك إسبانيًا بالأصل ووُلد في إسبانيا، يمكنك اختيار الجنسية بدون إقامة. إذا كان جدّك أو جدتك، تحتاج سنة من الإقامة القانونية.',['شهادة ميلادك','شهادة الميلاد الإسبانية للأب/الأم أو الجد/الجدة','جواز السفر'],'مجاني (الاختيار)','6-24 شهرًا حسب القنصلية أو السجل','مسار «قانون الأحفاد» أُغلق في 22 أكتوبر 2025. إذا قدّمت في الوقت، تابع ملفك.'],
+    dele:['امتحان الإسبانية DELE A2','اختبار مستوى أساسي في الإسبانية. معفى منه من كان من بلد ناطق بالإسبانية.',['جواز السفر أو NIE','التسجيل في مركز امتحانات معهد ثربانتس'],'138 € (2026)','دورات 2027: 5 مارس، 2 أبريل، 22 مايو، 9 يوليو، 10 سبتمبر، 15 أكتوبر، 13 نوفمبر. النتيجة بعد 2-3 أشهر','سجّل قبل شهر أو شهرين: الأماكن تنفد. كثير من الجمعيات تقدّم تحضيرًا مجانيًا.'],
+    ccse:['امتحان CCSE (معرفة إسبانيا)','25 سؤالًا اختيار من متعدد عن الدستور والثقافة والمجتمع. يجتازه الجميع ما عدا من هم دون 18 سنة.',['جواز السفر أو NIE','التسجيل عبر الإنترنت في معهد ثربانتس'],'85 € (2027)، مع محاولتين','تقريبًا كل شهر (أول دورة في 2027: 28 يناير). النتيجة بعد ~20 يومًا','منذ يناير 2027 يُعتمد دليل CCSE 2027: ادرس أسئلته الرسمية الـ 300.'],
+    nac:['اطلب الجنسية بالإقامة','عندما تكمل سنوات الإقامة القانونية المتواصلة المطلوبة، قدّم الطلب عبر الإنترنت لدى وزارة العدل.',['جواز سفر وبطاقة إقامة ساريان','شهادة ميلاد بأبوستيل ومترجمة','السوابق العدلية من بلدك ومن إسبانيا','شهادتا DELE A2 و CCSE (أو الإعفاء)','سجل البلدية التاريخي','رسم 790-026 مدفوع'],'رسم 790-026: 104.05 €','المهلة القانونية سنة؛ عمليًا 1-3 سنوات','يمكنك التقديم بنفسك عبر الإنترنت بشهادة رقمية أو Cl@ve، بدون محامٍ.'],
+    jura:['القسم والتسجيل وبطاقة الهوية','بعد منح الجنسية لديك 180 يومًا لأداء القسم في السجل المدني والتخلي عن جنسيتك السابقة (إلا لدول الجنسية المزدوجة). ثم تستخرج بطاقة الهوية.',['قرار المنح','جواز السفر وبطاقة الإقامة','شهادة الميلاد'],'بطاقة الهوية: حوالي 12 €','180 يومًا للقسم؛ التسجيل خلال ~5 أيام','دول أمريكا اللاتينية وأندورا والفلبين وغينيا الاستوائية والبرتغال وفرنسا (وغيرها) تحتفظ بجنسيتها.'],
+    reag:['لمّ الشمل العائلي','إذا كان شريكك الأجنبي يحمل أوراقًا منذ سنة على الأقل وجدّدها، يمكنه أن يطلب قدومك. تحصل على إقامة وحق العمل.',['طلب شريكك (استمارة EX-02)','إثبات الزواج أو الشراكة المسجّلة','دخل شريكك','تقرير السكن الملائم من البلدية','جواز سفرك وسوابقك العدلية'],'رسم 790-052 (حوالي 40 €) + التأشيرة','3-6 أشهر','يقدّم شريكك الطلب في إسبانيا؛ ثم تستلم التأشيرة من قنصليتك.']
+  }
+}
 };
-/* ============================================= */
+const LN = {
+  en:{boe:'Immigration Regulation (RD 1155/2024)',cc:'Civil Code, arts. 20-23',inc:'Immigration Portal (info sheets)',h62:'Sheet 62: EU family member card',reg:'Extraordinary regularisation (RD 316/2026)',just:'Ministry of Justice: fee 790-026',cerv:'Instituto Cervantes: DELE and CCSE',sede:'Immigration e-office (Mercurio)',cita:'Immigration and police appointments',asilo:'Asylum and Refugee Office',bcn:'Barcelona City Council: arraigo and SAIER'},
+  ar:{boe:'لائحة الأجانب (RD 1155/2024)',cc:'القانون المدني، المواد 20-23',inc:'بوابة الهجرة (أوراق المعلومات)',h62:'الورقة 62: بطاقة عائلة المواطن الأوروبي',reg:'التسوية الاستثنائية (RD 316/2026)',just:'وزارة العدل: الرسم 790-026',cerv:'معهد ثربانتس: DELE و CCSE',sede:'المكتب الإلكتروني للأجانب',cita:'مواعيد الأجانب والشرطة',asilo:'مكتب اللجوء',bcn:'بلدية برشلونة: التجذّر و SAIER'}
+};
 
-const KEY = 'rutaes.v2';
-let S = {a:{}, sel:null, done:{}, full:false};
-try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
-try { const old = JSON.parse(localStorage.getItem('rutaes.v1') || '{}'); if (old.full) S.full = true; } catch(e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
-try {
-  const q = new URLSearchParams(location.search);
-  if (q.get('pagado') === '1') { S.full = true; save(); history.replaceState(null, '', location.pathname); }
-} catch(e) {}
-document.getElementById('mail').textContent = CONFIG.email;
 
-const L = {
+const L_ES = {
   boe: ['Reglamento de Extranjería (RD 1155/2024)', 'https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099'],
   cc: ['Código Civil, arts. 20‑23', 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763'],
   inc: ['Portal de Inmigración (hojas informativas)', 'https://www.inclusion.gob.es/web/migraciones/'],
@@ -243,8 +590,7 @@ const L = {
   bcn: ['Ajuntament de Barcelona: arraigo y SAIER', 'https://ajuntament.barcelona.cat/novaciutadania/']
 };
 
-
-const P = {
+const P_ES = {
   padron:{t:'Empadrónate en tu ayuntamiento', f:'El padrón es tu prueba principal de cuánto tiempo llevas en España. Hazlo desde el primer día, aunque no tengas papeles.', doc:['Pasaporte','Contrato de alquiler o autorización firmada del titular del piso + copia de su DNI/NIE'], cost:'Gratis', time:'Mismo día a 2‑3 semanas según la ciudad', tip:'Si no tienes permiso de residencia, el padrón de extranjeros extracomunitarios caduca cada 2 años: renuévalo a tiempo o perderás la continuidad. Pide un "volante histórico" cuando lo necesites.', src:['inc']},
   pruebas:{t:'Guarda pruebas de que vives aquí', f:'Sanidad, cursos, recibos, envíos de dinero, abonos de transporte: todo lo que tenga tu nombre y fecha suma.', doc:['Tarjeta sanitaria e informes médicos','Matrículas y certificados de cursos','Envíos de dinero, recibos, abono de transporte'], cost:'Gratis', time:'Continuo', tip:'Pide la tarjeta sanitaria: la sanidad pública es universal aunque estés en situación irregular. Guarda todo en una carpeta y en el móvil.', src:['inc']},
   antec:{t:'Pide tu certificado de antecedentes penales', f:'Casi todos los permisos lo piden, del país de origen (y de donde viviste los últimos 5 años). Es lo que más tarda: empieza pronto.', doc:['Certificado de antecedentes penales del país de origen','Apostilla de La Haya o legalización consular','Traducción jurada al español si no está en español'], cost:'Variable: 20‑100 € por documento (apostilla + traducción jurada)', time:'2 semanas a 3 meses', tip:'Comprueba la fecha: suele exigirse reciente (normalmente expedido en los últimos 3‑6 meses). Muchos consulados lo tramitan online.', src:['inc']},
@@ -274,207 +620,338 @@ const P = {
   jura:{t:'Jura, inscripción y DNI', f:'Al concederla, tienes 180 días para jurar la Constitución en el Registro Civil y renunciar a tu nacionalidad anterior (salvo países con doble nacionalidad). Después, pides tu DNI.', doc:['Resolución de concesión','Pasaporte y TIE','Partida de nacimiento'], cost:'DNI: aprox. 12 €', time:'180 días para jurar; inscripción en ~5 días', tip:'Latinoamérica, Andorra, Filipinas, Guinea Ecuatorial, Portugal y Francia (entre otros) no tienen que renunciar a su nacionalidad.', src:['cc','just']}
 };
 
-P.reag = {t:'Reagrupación familiar', f:'Si tu pareja extranjera lleva al menos 1 año con papeles y los ha renovado, puede pedir que vengas tú. Te dan residencia y permiso para trabajar.', doc:['Solicitud de tu pareja (formulario EX‑02)','Prueba del matrimonio o pareja registrada','Medios económicos de tu pareja','Informe de vivienda adecuada del ayuntamiento','Tu pasaporte y antecedentes penales'], cost:'Tasa 790‑052 (aprox. 40 €) + visado', time:'3‑6 meses', tip:'Tu pareja lo pide en España; después recoges el visado en tu consulado.', src:['boe','inc']};
+/* ====== CONFIGURACIÓN (edita solo esto) ====== */
+const CONFIG = {
+  pagoUnico: 'https://buy.stripe.com/test_28E6oH0MU0ztcN312L7Re03',    // Payment Link de Stripe (pago único 1,99 €). Redirección tras el pago: https://luchoalfarob-cloud.github.io/ruta-espana/?pagado=1
+  precio: '1,99 €',
+  codigoPrueba: 'RUTA2027', // Solo funciona mientras pagoUnico esté vacío
+  email: 'lucho.alfarob@gmail.com'
+};
+/* ============================================= */
 
-/* Coste aproximado de cada paso en euros, para el total */
+/* Pasaportes */
+const EU = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI SE IS LI NO CH'.split(' ');
+const HISP = 'AR BO CL CO CR CU DO EC SV GQ GT HN MX NI PA PY PE UY VE'.split(' ');
+const TWO = HISP.concat('BR PT AD PH'.split(' '));
+const DUAL = TWO.concat(['FR']);
+const VFREE = 'AD AE AG AL AR AU BA BB BN BR BS CA CL CO CR DM GB GD GE GT HN IL JP KI KN KR LC MC MD ME MH MK MU MX MY NI NZ PA PE PW PY RS SB SC SG SM SV TL TO TT TV TW UA US UY VA VC VE WS'.split(' ');
+const ALL = EU.concat('AF AL DZ AD AO AG AR AM AU AZ BS BH BD BB BY BZ BJ BT BO BA BW BR BN BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI CU DJ DM DO EC EG SV GQ ER SZ ET FJ GA GM GE GH GD GT GN GW GY HT HN HK IN ID IR IQ IL JM JP JO KZ KE KI KW KG LA LB LS LR LY MG MW MY MV ML MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NZ NI NE NG KP MK OM PK PW PS PA PG PY PE PH QA RU RW KN LC VC WS SM ST SA SN RS SC SL SG SB SO ZA KR SS LK SD SR SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' '));
+const POP = ['MA','CO','VE','PE','HN','AR','UA','DZ','PK','SN','BR','CN'];
+const flag = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
+const nameCache = {};
+function cname(c, lang){
+  const k = lang + c; if (nameCache[k]) return nameCache[k];
+  let n = c; try { n = new Intl.DisplayNames([lang], {type:'region'}).of(c) || c; } catch(e) {}
+  return nameCache[k] = n;
+}
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const ppCat = c => !c ? null : HISP.includes(c) ? 'latam' : EU.includes(c) ? 'ue' : TWO.includes(c) ? 'iber' : 'otro';
+
+/* Lupa: término de cada paso */
+const SG = {padron:'padron', pruebas:'padron', antec:'antec', form:'arraigo', aSoclab:'arraigo', aSoc:'arraigo', aForm:'arraigo', aFam:'arraigo', a2op:'arraigo', tie:'tie', renov:'residencia', larga:'residencia', pareja:'residencia', fES:'residencia', fUE:'ue', ciue:'nie', vEst:'schengen', vTrab:'schengen', vNom:'schengen', asilo:'asilo', asilo2:'asilo', opcion:'nac', dele:'dele', ccse:'ccse', nac:'clave', jura:'regciv', reag:'residencia'};
 const C = {antec:40, aSoclab:40, aSoc:40, aForm:40, aFam:40, a2op:40, tie:16, renov:40, larga:40, pareja:30, fUE:12, ciue:12, vEst:80, vTrab:80, vNom:80, reag:120, dele:138, ccse:85, nac:104.05, jura:12};
 
-const ORIG = [
-  {id:'latam', b:'Latinoamérica hispanohablante o Guinea Ecuatorial'},
-  {id:'iber', b:'Brasil, Portugal, Andorra o Filipinas'},
-  {id:'ue', b:'Unión Europea, EEE o Suiza'},
-  {id:'sef', b:'Origen sefardí acreditado'},
-  {id:'otro', b:'Otro país (Marruecos, Ucrania, China…)'}
-];
 const Q = [
-  {k:'o', q:'¿De qué país eres?', h:'Cambia los años: de 2 a 10.', o:ORIG},
-  {k:'st', q:'¿Dónde y cómo estás ahora?', show:a=>a.o!=='ue', o:[
-    {id:'fuera', b:'Aún vivo fuera de España'},{id:'irreg', b:'En España sin papeles'},{id:'tur', b:'En España como turista'},
-    {id:'est', b:'En España con estancia de estudios'},{id:'asilo', b:'Pedí asilo o protección'},{id:'res', b:'Tengo permiso de residencia (TIE)'},{id:'cad', b:'Mi permiso caducó o me lo denegaron'}]},
-  {k:'st', q:'¿Dónde estás ahora?', show:a=>a.o==='ue', o:[{id:'fuera', b:'Aún vivo fuera de España'},{id:'res', b:'Ya vivo en España'}]},
-  {k:'t', q:'¿Cuánto tiempo llevas en España?', h:'Para el arraigo hacen falta 2 años.', show:a=>a.st && !['fuera','res'].includes(a.st), o:[{id:0.5, b:'Menos de 1 año'},{id:1.5, b:'1 a 2 años'},{id:3, b:'2 a 5 años'},{id:6, b:'Más de 5 años'}]},
-  {k:'l', q:'¿Cuántos años llevas con papeles?', h:'Residencia legal y continuada.', show:a=>a.st==='res', o:[{id:0.5, b:'Menos de 1'},{id:1.5, b:'1 a 2'},{id:3, b:'2 a 5'},{id:7, b:'5 a 10'},{id:10, b:'Más de 10'}]},
-  {k:'p', q:'¿Tienes pareja?', o:[{id:'no', b:'No'},{id:'esM', b:'Casado/a con español/a'},{id:'esP', b:'Pareja de hecho de español/a'},{id:'ue', b:'Pareja de ciudadano/a de la UE'},{id:'res', b:'Pareja extranjera con papeles'}]},
-  {k:'h', q:'¿Tienes hijos?', o:[{id:'no', b:'No'},{id:'es', b:'Hijo/a menor español o de la UE'},{id:'nac', b:'Hijo/a nacido en España (no español)'},{id:'otro', b:'Otros hijos'}]},
-  {k:'f', q:'¿Tus padres o abuelos son o eran españoles?', o:[{id:'no', b:'No'},{id:'padre', b:'Padre o madre español de origen, nacido en España'},{id:'abuelo', b:'Abuelo o abuela español/a'}]},
-  {k:'w', q:'¿Trabajo o estudios?', o:[{id:'contrato', b:'Tengo o puedo tener un contrato (20 h/semana o más)'},{id:'remoto', b:'Trabajo en remoto para fuera (2.850 €/mes o más)'},{id:'estudiar', b:'Quiero estudiar o formarme'},{id:'nada', b:'Por ahora nada'}]},
-  {k:'c', q:'¿Tienes antecedentes penales?', h:'Solo para saber si te bloquean alguna vía.', o:[{id:'no', b:'No'},{id:'si', b:'Sí'}]},
-  {k:'e', q:'¿Qué tal hablas español?', o:[{id:'nativo', b:'Es mi idioma'},{id:'bien', b:'Bien (nivel A2 o más)'},{id:'poco', b:'Poco o nada'}]}
+  {k:'pp', type:'pp', g:'schengen'},
+  {k:'st', ids:['fuera','irreg','tur','est','asilo','res','cad'], show:a => ppCat(a.pp) !== 'ue', g:'tie'},
+  {k:'st', lk:'stUE', ids:['fuera','res'], show:a => ppCat(a.pp) === 'ue', g:'ue'},
+  {k:'t', ids:[0.5,1.5,3,6], show:a => a.st && !['fuera','res'].includes(a.st), g:'padron'},
+  {k:'l', ids:[0.5,1.5,3,7,10], show:a => a.st === 'res', g:'residencia'},
+  {k:'p', ids:['no','esM','esP','ue','res']},
+  {k:'h', ids:['no','es','nac','otro'], show:a => !!a.st},
+  {k:'f', ids:['no','padre','abuelo','sef'], g:'nac'},
+  {k:'w', ids:['contrato','remoto','estudiar','nada'], g:'iprem', show:a => ppCat(a.pp) !== 'ue' && ['fuera','irreg','tur','asilo'].includes(a.st)},
+  {k:'c', ids:['no','si'], g:'antec'},
+  {k:'e', ids:['nativo','bien','poco'], g:'dele', show:a => !HISP.includes(a.pp) && a.f !== 'padre'}
 ];
 const visible = a => Q.filter(q => !q.show || q.show(a));
 const complete = a => visible(a).every(q => a[q.k] !== undefined);
 
+/* ===== Estado ===== */
+const KEY = 'rutaes.v3';
+let S = {lang:null, a:{}, v:'home', i:0, sel:null, done:{}, full:false};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
+try { const o = JSON.parse(localStorage.getItem('rutaes.v2') || '{}'); if (o.full) S.full = true; } catch(e) {}
+if (!I18N[S.lang]) { const n = (navigator.language || 'es').slice(0,2); S.lang = I18N[n] ? n : 'es'; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+try { const q = new URLSearchParams(location.search); if (q.get('pagado') === '1') { S.full = true; if (complete(S.a)) { S.v = 'res'; S.jump = 1; } save(); history.replaceState(null, '', location.pathname); } } catch(e) {}
+
+const T = () => I18N[S.lang], U = () => T().ui;
+const fmt = n => String(Math.round(n * 10) / 10).replace('.', T().dec);
+const fy = n => `${fmt(n)} ${T().yrs(n)}`;
+const $ = id => document.getElementById(id);
+const LUPA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+const lupa = g => g ? `<button class="lupa" data-g="${g}" aria-label="${U().what} ${T().G[g][0]}" title="${U().what}">${LUPA}</button>` : '';
+
+function step(id){
+  const es = P_ES[id], x = S.lang === 'es' ? null : (T().P || {})[id];
+  if (!x) return es;
+  return {t:x[0], f:x[1], doc:x[2], cost:x[3], time:x[4], tip:x[5], src:es.src};
+}
+const link = k => [S.lang === 'es' ? L_ES[k][0] : LN[S.lang][k], L_ES[k][1]];
+
 /* ===== Motor de rutas ===== */
 function routes(a){
-  const R = [];
-  const base = ['latam','iber','sef'].includes(a.o) ? 2 : 10;
+  const R = [], cat = ppCat(a.pp);
+  const base = TWO.includes(a.pp) || a.f === 'sef' ? 2 : 10;
   const nyGen = a.f === 'abuelo' ? 1 : base;
-  const exam = a.o === 'latam' ? ['ccse'] : ['dele','ccse'];
-  const t = a.t || 0, inES = ['irreg','tur'].includes(a.st);
-  const arrW = Math.max(0, 2 - t) + 0.4;
-  const keep = ny => ny >= 2 ? [{n:'Mantén tu residencia', w:'renueva a tiempo, sin huecos', p: ny >= 10 ? ['renov','larga'] : ['renov']}] : [];
-  const nat = ny => ({n:'Nacionalidad española', w: ny <= 1 ? 'tras 1 año de residencia legal' : `tras ${ny} años de residencia legal`, p: exam.concat(['nac','jura'])});
-  const add = (id, name, why, papers, wait, ny) => R.push({id, name, why, wait, ny, ph: papers.concat(keep(ny), [nat(ny)])});
-  const pre = s => ({n:'Prepárate desde ya', w:'desde el primer día', p:s});
-
-  if (a.f === 'padre') R.push({id:'opcion', name:'Nacionalidad por opción', why:'Tu padre o madre es español de origen y nació en España: no necesitas años de residencia.', wait:0, ny:0, ph:[{n:'Opción a la nacionalidad', w:'cuando quieras', p:['opcion','jura']}]});
-
+  const exam = HISP.includes(a.pp) ? ['ccse'] : ['dele','ccse'];
+  const t = a.t || 0, inES = ['irreg','tur'].includes(a.st), arrW = Math.max(0, 2 - t) + 0.4;
+  const keep = ny => ny >= 2 ? [{k:'keep', p: ny >= 10 ? ['renov','larga'] : ['renov']}] : [];
+  const nat = ny => ({k:'nat', ny, p: exam.concat(['nac','jura'])});
+  const add = (id, papers, wait, ny, key) => R.push({id, key: key || id, wait, ny, ph: papers.concat(keep(ny), [nat(ny)])});
+  if (a.f === 'padre') R.push({id:'opcion', key:'opcion', wait:0, ny:0, ph:[{k:'opc', p:['opcion','jura']}]});
   if (a.st === 'res') {
-    const ny = a.p === 'esM' ? 1 : nyGen;
-    const left = Math.max(0, ny - (a.l || 0));
-    R.push({id:'res', name: a.o === 'ue' ? 'Residencia europea y nacionalidad' : 'Sigue con tu residencia y pide la nacionalidad', why: left === 0 ? 'Ya cumples los años de residencia: puedes preparar la solicitud.' : `Te faltan unos ${fmt(left)} años de residencia legal.`, wait:0, ny:left, ph: (a.o==='ue'?[{n:'Regístrate como europeo', w:'si aún no lo hiciste', p:['padron','ciue']}]:[]).concat(left >= 2 ? keep(10).slice(0,1) : [], [nat(ny)])});
-  } else if (a.o === 'ue') {
-    add('ciue', 'Registro de ciudadano europeo', 'Como europeo puedes vivir y trabajar aquí registrándote.', [{n:'Regístrate como europeo', w:'en los 3 primeros meses', p:['padron','ciue']}], 0.1, a.p === 'esM' ? 1 : nyGen);
+    const ny = a.p === 'esM' ? 1 : nyGen, left = Math.max(0, ny - (a.l || 0));
+    R.push({id:'res', key: cat === 'ue' ? 'resUE' : 'res', left, wait:0, ny:left, ph:(cat === 'ue' ? [{k:'ciue', p:['padron','ciue']}] : []).concat(left >= 2 ? keep(10).slice(0,1) : [], [nat(ny)])});
+  } else if (cat === 'ue') {
+    add('ciue', [{k:'ciue', p:['padron','ciue']}], 0.1, a.p === 'esM' ? 1 : nyGen);
   } else {
-    if (a.p === 'esM') add('fesM', 'Residencia de familiar de español', 'Casado/a con español/a: permiso de 5 años y nacionalidad con solo 1 año de residencia.', [{n:'Papeles por tu pareja española', w:'desde que llegas', p:['padron','pareja','antec','fES','tie']}], 0.3, 1);
-    if (a.p === 'esP') add('fesP', 'Residencia de familiar de español', 'Pareja de hecho de español/a: permiso de 5 años y puedes trabajar desde que lo pides.', [{n:'Papeles por tu pareja española', w:'desde que llegas', p:['padron','pareja','antec','fES','tie']}], 0.3, nyGen);
-    if (a.p === 'ue') add('fue', 'Tarjeta de familiar de ciudadano UE', 'Tu pareja europea te da derecho a una tarjeta de 5 años.', [{n:'Papeles por tu pareja europea', w:'en los 3 primeros meses', p:['padron','pareja','fUE','tie']}], 0.3, nyGen);
-    if (a.h === 'es') add('afam', 'Arraigo familiar', 'Eres padre o madre de un menor español o europeo: no necesitas tiempo mínimo en España.', [{n:'Papeles por tu hijo/a', w:'sin tiempo mínimo', p:['padron','antec','aFam','tie']}], 0.4, nyGen);
-    if (a.st === 'asilo') add('asilo', 'Protección internacional', 'Si te reconocen como refugiado, la nacionalidad pide 5 años en vez de 10.', [{n:'Protección internacional', w:'lo antes posible', p:['asilo','padron','pruebas','asilo2']}], 1, Math.min(5, nyGen));
-    if (a.st === 'cad') add('a2op', 'Arraigo de segunda oportunidad', 'Recuperas el permiso que perdiste en los últimos 2 años.', [{n:'Recupera tus papeles', w:'en los 2 años siguientes', p:['padron','antec','a2op','tie']}], 0.4, nyGen);
-    if (a.st === 'est') add('est', 'De estudiante a residente', 'Al acabar los estudios puedes pasar a residencia y trabajo. Ojo: el tiempo de estudiante no cuenta como residencia.', [{n:'Cambia a residencia y trabajo', w:'al terminar los estudios', p:['vTrab','tie']}], 1, nyGen);
+    const fam = ['padron','pareja','antec','fES','tie'];
+    if (a.p === 'esM') add('fesM', [{k:'fes', p:fam}], 0.3, 1);
+    if (a.p === 'esP') add('fesP', [{k:'fes', p:fam}], 0.3, nyGen);
+    if (a.p === 'ue') add('fue', [{k:'fue', p:['padron','pareja','fUE','tie']}], 0.3, nyGen);
+    if (a.h === 'es') add('afam', [{k:'afam', p:['padron','antec','aFam','tie']}], 0.4, nyGen);
+    if (a.st === 'asilo') add('asilo', [{k:'asilo', p:['asilo','padron','pruebas','asilo2']}], 1, Math.min(5, nyGen));
+    if (a.st === 'cad') add('a2op', [{k:'a2op', p:['padron','antec','a2op','tie']}], 0.4, nyGen);
+    if (a.st === 'est') add('est', [{k:'estc', p:['vTrab','tie']}], 1, nyGen);
     if (inES || a.st === 'asilo') {
-      const pr = pre(['padron','pruebas','antec']);
-      if (a.w === 'contrato') add('soclab', 'Arraigo sociolaboral', 'Con 2 años en España y un contrato de 20 h/semana o más.', [pr, {n:'Consigue tus papeles', w:'al cumplir 2 años en España', p:['aSoclab','tie']}], arrW, nyGen);
-      if (a.w === 'estudiar') add('socform', 'Arraigo socioformativo', 'Con 2 años en España, permiso para estudiar una formación oficial y trabajar hasta 30 h/semana.', [pr, {n:'Consigue tus papeles', w:'al cumplir 2 años en España', p:['aForm','tie']}], arrW, nyGen);
-      if (a.st === 'tur' && a.w === 'remoto') add('nomES', 'Nómada digital desde España', 'Ya estás aquí legalmente como turista: puedes pedir la autorización sin volver a tu país.', [{n:'Teletrabajo internacional', w:'antes de que acaben tus 90 días', p:['antec','vNom','padron','tie']}], 0.3, nyGen);
-      add('soc', 'Arraigo social', a.p === 'res' ? 'Con 2 años en España y tu pareja con papeles (ingresos del 200 % del IPREM entre los dos).' : 'Con 2 años en España y un informe de integración del ayuntamiento.', [{n:'Prepárate desde ya', w:'desde el primer día', p:['padron','pruebas','antec','form']}, {n:'Consigue tus papeles', w:'al cumplir 2 años en España', p:['aSoc','tie']}], arrW + 0.2, nyGen);
+      const pr = {k:'prep', p:['padron','pruebas','antec']};
+      if (a.w === 'contrato') add('soclab', [pr, {k:'papers', p:['aSoclab','tie']}], arrW, nyGen);
+      if (a.w === 'estudiar') add('socform', [pr, {k:'papers', p:['aForm','tie']}], arrW, nyGen);
+      if (a.st === 'tur' && a.w === 'remoto') add('nomES', [{k:'nomES', p:['antec','vNom','padron','tie']}], 0.3, nyGen);
+      add('soc', [{k:'prep', p:['padron','pruebas','antec','form']}, {k:'papers', p:['aSoc','tie']}], arrW + 0.2, nyGen, a.p === 'res' ? 'socP' : 'soc');
     }
     if (a.st === 'fuera') {
-      if (a.w === 'contrato') add('trab', 'Visado de trabajo', 'La empresa pide tu autorización y llegas ya con papeles.', [{n:'Contrato y visado', w:'antes de viajar', p:['antec','vTrab','padron','tie']}], 0.4, nyGen);
-      if (a.w === 'remoto') add('nom', 'Visado de nómada digital', 'Trabajas en remoto para fuera y vives aquí legalmente desde el primer día.', [{n:'Visado de nómada digital', w:'desde tu país', p:['antec','vNom','padron','tie']}], 0.3, nyGen);
-      if (a.p === 'res') add('reag', 'Reagrupación familiar', 'Tu pareja con papeles puede pedir que vengas.', [{n:'Reagrupación', w:'tu pareja lo pide en España', p:['antec','reag','padron','tie']}], 0.8, nyGen);
-      add('estu', 'Visado de estudios', 'Vienes a estudiar y después pasas a residencia y trabajo. El tiempo de estudiante no cuenta para la nacionalidad.', [{n:'Estudia en España', w:'desde tu país', p:['vEst','padron','tie']}, {n:'Pasa a residencia', w:'al acabar los estudios', p:['vTrab']}], 2, nyGen);
+      if (a.w === 'contrato') add('trab', [{k:'trab', p:['antec','vTrab','padron','tie']}], 0.4, nyGen);
+      if (a.w === 'remoto') add('nom', [{k:'nom', p:['antec','vNom','padron','tie']}], 0.3, nyGen);
+      if (a.p === 'res') add('reag', [{k:'reag', p:['antec','reag','padron','tie']}], 0.8, nyGen);
+      add('estu', [{k:'estu1', p:['vEst','padron','tie']}, {k:'estu2', p:['vTrab']}], 2, nyGen);
     }
   }
   R.forEach(r => {
     r.total = Math.round((r.wait + r.ny + (r.id === 'opcion' ? 1 : 1.5)) * 2) / 2;
     const ids = [...new Set(r.ph.flatMap(x => x.p))];
     r.cost = Math.round(ids.reduce((s, id) => s + (C[id] || 0), 0) / 5) * 5;
+    r.light = a.c === 'si' ? 'r' : r.wait <= 0.5 ? 'g' : r.wait <= 2.5 ? 'a' : 'r';
   });
   return R.sort((x, y) => x.total - y.total);
 }
-const fmt = n => String(n).replace('.', ',');
+const rName = r => T().R[r.key][0];
+const rWhy = r => r.id === 'res' ? (r.left === 0 ? T().resNow : T().resLeft(fy(r.left))) : T().R[r.key][1];
+const phName = ph => T().PH[ph.k][0];
+const phWhen = ph => ph.k === 'nat' ? T().natW(fy(Math.max(1, ph.ny))) : T().PH[ph.k][1];
+const tl3 = l => `<span class="tl3" aria-hidden="true"><i class="${l === 'r' ? 'r' : ''}"></i><i class="${l === 'a' ? 'a' : ''}"></i><i class="${l === 'g' ? 'g' : ''}"></i></span>`;
+const curRoute = () => { const R = routes(S.a); return R.find(r => r.id === S.sel) || R[0]; };
+const addY = y => { const d = new Date(); d.setMonth(d.getMonth() + Math.round(y * 12)); return d; };
+const mY = d => { try { return new Intl.DateTimeFormat(S.lang, {month:'short', year:'numeric'}).format(d); } catch(e) { return d.getFullYear(); } };
 
-/* ===== Interfaz ===== */
-const $ = id => document.getElementById(id);
-const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function renderQs(){
-  const vis = visible(S.a), n = vis.filter(q => S.a[q.k] !== undefined).length;
-  $('qs').innerHTML = `<div class="prog"><div style="width:${Math.round(n / vis.length * 100)}%"></div></div><p class="tag">${n} de ${vis.length} respondidas · sin datos personales</p>` +
-    vis.map((q, i) => `<div class="q"><h3>${i + 1}. ${q.q}</h3>${q.h ? `<p class="tag">${q.h}</p>` : ''}<div class="chips">${q.o.map(o => `<button class="chip${S.a[q.k] === o.id ? ' on' : ''}" data-k="${q.k}" data-v="${o.id}" aria-pressed="${S.a[q.k] === o.id}">${o.b}</button>`).join('')}</div></div>`).join('') +
-    `<div class="row"><button class="btn g" data-reset>Empezar de nuevo</button></div>`;
-}
-
-function notes(a){
-  const N = [];
-  if (a.c === 'si') N.push(['warn', 'Con antecedentes penales casi todas las vías se bloquean (en España y en tu país, últimos 5 años). Pide su cancelación antes de presentar nada y consulta con un servicio gratuito.']);
-  if (a.o === 'latam') N.push(['', 'Por ser de un país de habla hispana no haces el DELE A2, solo el CCSE, y no tienes que renunciar a tu nacionalidad.']);
-  else if (a.e === 'poco' && !(a.f === 'padre')) N.push(['', 'Necesitarás aprobar el DELE A2 de español: empieza ya un curso (hay muchos gratis), suele llevar entre 6 y 12 meses.']);
-  else if (a.e === 'nativo' && a.o !== 'latam') N.push(['', 'Aunque hables español, el DELE A2 solo te lo eximen por nacionalidad o si estudiaste la ESO o superior en España.']);
-  if (a.h === 'nac') N.push(['', 'Tu hijo/a nacido en España puede pedir la nacionalidad con solo 1 año de residencia legal.']);
-  if (a.o === 'sef') N.push(['', 'La vía especial de la Ley 12/2015 para sefardíes cerró en 2019. Hoy, con origen sefardí acreditado, la nacionalidad pide 2 años de residencia legal.']);
-  if (a.o === 'iber') N.push(['', 'Si eres portugués, tus papeles van por la vía de ciudadano UE, pero la nacionalidad sigue pidiendo solo 2 años.']);
-  if (a.st === 'irreg' || a.st === 'tur') N.push(['', 'La regularización extraordinaria de 2026 (RD 316/2026) cerró el 30 de junio de 2026. Si la pediste, sigue tu expediente.']);
-  return N;
-}
-
-function renderRes(){
-  const done = complete(S.a);
-  if (!done) {
-    const left = visible(S.a).filter(q => S.a[q.k] === undefined).length;
-    $('res').innerHTML = `<div class="rc ex"><p class="ejmark">Ejemplo de resultado · Valentina, de Colombia, sin papeles</p><div class="n">≈ 6 años</div><p>hasta el DNI español</p><div class="kv"><div><b>≈ 340 €</b>coste total</div><div><b>Arraigo sociolaboral</b>mejor camino</div></div><p class="tag" style="color:inherit;opacity:.85">Te faltan ${left} ${left === 1 ? 'pregunta' : 'preguntas'} para ver el tuyo.</p></div>`;
-    $('plan').innerHTML = ''; $('ej').hidden = false; mbar(null, left); return;
+/* ===== Vistas ===== */
+function header(){
+  const u = U(), langs = [['es','ES'],['en','EN'],['ar','عربي']];
+  let h = `<div class="bar"><button class="logo" data-home><i></i>Ruta España</button><span class="sp"></span><div class="lang" role="group" aria-label="Idioma / Language / اللغة">${langs.map(([k,l]) => `<button data-lang="${k}" class="${S.lang === k ? 'on' : ''}" aria-pressed="${S.lang === k}" lang="${k}">${l}</button>`).join('')}</div></div>`;
+  if (S.v === 'home') {
+    const has = complete(S.a);
+    h += `<div class="hero"><div><p class="tag" style="color:#fff;opacity:.85;margin:0 0 8px">${u.tag}</p><h1>${u.h1}</h1><p>${u.lead}</p>
+      <div class="hs"><label for="pps"><b>${T().Q.pp.q}</b> ${lupa('schengen')}</label><input class="srch" id="pps" type="search" autocomplete="off" placeholder="${u.ppSearch}"><div class="opts" id="ppl"></div>
+      <div class="pop">${POP.slice(0, 8).map(c => `<button data-pp="${c}"><span class="fl">${flag(c)}</span>${cname(c, S.lang)}</button>`).join('')}</div></div>
+      ${has ? `<div class="row"><button class="btn y big" data-start>${u.resume}</button></div>` : ''}</div>
+      <div class="mock" aria-hidden="true"><small>${u.mock[0]}</small><div class="light" style="background:var(--pan);color:var(--ink);margin-top:10px">${tl3('g')}${u.mock[1]}</div>
+      <div style="font-size:56px;font-weight:800;line-height:1;margin-top:12px;color:var(--red2);font-stretch:80%">≈ ${fy(3)}</div><small>${u.mock[2]} · ${u.mock[3]} ${addY(3).getFullYear()}</small>
+      <div class="dates" style="margin:16px 0 0">${u.dT.map((x,i) => `<div><i></i>${x}</div>`).join('')}</div></div></div>
+      <div class="route">${u.stops.map(s => `<div class="stop"><b></b>${s[0]}<small>${s[1]}</small></div>`).join('')}</div>`;
   }
-  const R = routes(S.a);
-  if (!R.length) { $('res').innerHTML = `<div class="rc"><h2>Sin vía clara</h2><p>Con estas respuestas no vemos una vía directa. Prueba a cambiar "Trabajo o estudios" o consulta con un servicio gratuito.</p></div>`; $('plan').innerHTML=''; mbar(null,0); return; }
+  $('hd').innerHTML = h;
+}
+
+function home(){
+  const u = U(), x = T().EX;
+  setTimeout(() => { const inp = $('pps'); if (inp) inp.addEventListener('input', () => ppList(inp.value)); }, 0);
+  $('main').innerHTML = `<div class="ben">${u.ben.map(b => `<div><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div>
+  <details class="card" id="ej"><summary class="exs"><h2 style="margin:0">${u.exH}</h2><span class="btn g">${u.ex}</span></summary>
+    <div class="per"><div class="av">V</div><div><b>${x.per[0]}</b><br><span class="tag">${x.per[1]}</span></div></div>
+    <div class="sbar"><div class="a" style="width:40%">${x.bar[0][0]}<br>${x.bar[0][1]}</div><div class="b" style="width:34%">${x.bar[1][0]}<br>${x.bar[1][1]}</div><div class="c" style="width:26%">${x.bar[2][0]}<br>${x.bar[2][1]}</div></div>
+    <div class="yrs">${x.yrs.map(y => `<span>${y}</span>`).join('')}</div>
+    <div class="ejg"><ol class="tl">${x.tl.map((s,i) => `<li class="${i === x.tl.length - 1 ? 'c' : ''}"><div class="when">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><span class="cost">${s[3]}</span></li>`).join('')}</ol>
+    <div><div class="tot">${x.tot.map(t => `<div><b>${t[0]}</b>${t[1]}</div>`).join('')}</div></div></div>
+    <p class="tag">${u.exMark}</p></details>${notesFoot()}`;
+}
+
+function notesFoot(){
+  const u = U();
+  return `<div class="note"><b>${u.privH}.</b> ${u.priv}</div><div class="note warn"><b>${u.legalH}</b> ${u.legal}</div>`;
+}
+
+function question(){
+  const u = U(), vis = visible(S.a);
+  if (S.i >= vis.length) S.i = vis.length - 1;
+  const q = vis[S.i], tx = T().Q[q.lk || q.k], cur = S.a[q.k];
+  let body;
+  if (q.type === 'pp') {
+    body = `<input class="srch" id="pps" type="search" autocomplete="off" placeholder="${u.ppSearch}" aria-label="${u.ppSearch}">
+      <p class="tag" style="margin:14px 0 0">${u.ppPop}</p><div class="pop">${POP.map(c => `<button data-pp="${c}"><span class="fl">${flag(c)}</span>${cname(c, S.lang)}</button>`).join('')}</div>
+      <div class="opts" id="ppl"></div>`;
+  } else {
+    body = `<div class="opts">${q.ids.map(id => `<button class="opt${cur === id ? ' on' : ''}" data-k="${q.k}" data-v="${id}" aria-pressed="${cur === id}"><span class="dot"></span><span>${tx.o[String(id)]}</span></button>`).join('')}</div>`;
+  }
+  const ppSel = q.type === 'pp' && cur ? `<div class="opts"><button class="opt on" data-pp="${cur}"><span class="fl">${flag(cur)}</span><span>${cname(cur, S.lang)}</span></button></div>` : '';
+  $('main').innerHTML = `<div class="qv card">
+    <div class="qtop"><button class="btn g" data-back>${u.back}</button><div class="prog" role="progressbar" aria-valuenow="${S.i + 1}" aria-valuemin="1" aria-valuemax="${vis.length}"><div style="width:${Math.round((S.i + 1) / vis.length * 100)}%"></div></div></div>
+    <p class="tag" style="margin:0">${u.qOf(S.i + 1, vis.length)}</p>
+    <h2>${tx.q} ${lupa(q.g)}</h2>${tx.h ? `<p class="hint">${tx.h}</p>` : ''}
+    ${ppSel}${body}
+    ${cur !== undefined ? `<div class="row"><button class="btn" data-next>${u.next}</button></div>` : ''}
+  </div>`;
+  if (q.type === 'pp') { const inp = $('pps'); inp.addEventListener('input', () => ppList(inp.value)); if (!cur && innerWidth > 700) inp.focus(); }
+}
+
+function ppList(v){
+  const s = norm(v.trim()), box = $('ppl'); if (!box) return;
+  if (!s) { box.innerHTML = ''; return; }
+  const hits = ALL.filter((c, i) => ALL.indexOf(c) === i).filter(c => ['es','en','ar'].some(l => norm(cname(c, l)).includes(s)) || c.toLowerCase() === s)
+    .sort((a, b) => norm(cname(a, S.lang)).indexOf(s) - norm(cname(b, S.lang)).indexOf(s)).slice(0, 8);
+  box.innerHTML = hits.length ? hits.map(c => `<button class="opt" data-pp="${c}"><span class="fl">${flag(c)}</span><span>${cname(c, S.lang)}</span></button>`).join('') : `<p class="tag">${U().ppNone}</p>`;
+}
+
+function result(){
+  const u = U(), a = S.a, R = routes(a);
+  const ans = visible(a).map((q, i) => { const v = a[q.k]; const lab = q.type === 'pp' ? `${flag(v)} ${cname(v, S.lang)}` : T().Q[q.lk || q.k].o[String(v)]; return `<button data-goq="${i}">${lab}</button>`; }).join('');
+  const pp = a.pp, cat = ppCat(pp);
+  const ppi = [
+    cat === 'ue' ? [1, u.pp.ue, 'ue'] : VFREE.includes(pp) ? [1, u.pp.vf, 'schengen'] : [0, u.pp.vn, 'schengen'],
+    TWO.includes(pp) ? [1, u.pp.two, 'nac'] : [0, u.pp.ten, 'nac'],
+    HISP.includes(pp) ? [1, u.pp.noDele, 'dele'] : [0, u.pp.dele, 'dele'],
+    DUAL.includes(pp) ? [1, u.pp.dual, 'doble'] : [0, u.pp.renun, 'doble']
+  ];
+  const ppBox = `<div class="pp"><b>${flag(pp)} ${u.ppH}: ${cname(pp, S.lang)}</b><ul>${ppi.map(x => `<li><span class="ck${x[0] ? '' : ' x'}">${x[0] ? '✓' : '!'}</span><span style="flex:1">${x[1]}</span>${lupa(x[2])}</li>`).join('')}</ul></div>`;
+  if (!R.length) {
+    $('main').innerHTML = `<div class="rc" style="grid-template-columns:1fr"><div><div class="light">${tl3('r')}${u.light.r}</div><h2 style="margin-top:14px">${u.none[0]}</h2><p>${u.none[1]}</p></div></div>${ppBox}<div class="ans">${ans}</div>${notesFoot()}`;
+    return;
+  }
   const best = R[0], cur = R.find(r => r.id === S.sel) || best;
-  $('res').innerHTML = `<div class="rc"><p class="ejmark" style="color:#fff">Tu resultado</p><div class="n">≈ ${fmt(cur.total)} ${cur.total === 1 ? 'año' : 'años'}</div><p>hasta tu DNI español, contando desde hoy</p>
-    <div class="kv"><div><b>≈ ${cur.cost} €</b>tasas y exámenes</div><div><b>${cur.ny <= 1 ? (cur.ny === 0 ? 'Sin espera' : '1 año') : cur.ny + ' años'}</b>de residencia que te faltan</div></div>
-    <h3>${cur === best ? 'Tu mejor camino' : 'Camino elegido'}: ${cur.name}</h3><p>${cur.why}</p>
-    ${R.length > 1 ? `<h4>Otras vías posibles</h4>${R.filter(r => r !== cur).slice(0, 3).map(r => `<button class="alt" data-sel="${r.id}"><span>${r.name}</span><b>≈ ${fmt(r.total)} años</b></button>`).join('')}` : ''}
-    <div class="row"><button class="btn y" data-goplan>Ver mi paso a paso</button></div></div>
-    ${notes(S.a).map(n => `<div class="note ${n[0]}">${n[1]}</div>`).join('')}`;
-  $('ej').hidden = true;
-  renderPlan(cur);
-  mbar(cur, 0);
+  const d1 = addY(cur.wait), d2 = addY(cur.wait + cur.ny), d3 = addY(cur.total);
+  const N = T().N, notes = [];
+  if (a.c === 'si') notes.push(['warn', N.crim]);
+  if (cat !== 'ue' && !VFREE.includes(pp) && a.st === 'fuera') notes.push(['', N.visa]);
+  if (cat !== 'ue' && VFREE.includes(pp) && a.st === 'fuera') notes.push(['', N.etias]);
+  if (!HISP.includes(pp) && a.e === 'poco' && a.f !== 'padre') notes.push(['', N.dele]);
+  if (!HISP.includes(pp) && a.e === 'nativo') notes.push(['', N.nativo]);
+  if (a.h === 'nac') notes.push(['', N.hijoNac]);
+  if (a.f === 'sef') notes.push(['', N.sef]);
+  if (['irreg','tur'].includes(a.st)) notes.push(['', N.reg]);
+  $('main').innerHTML = `<p class="tag" style="margin:0 0 8px">${u.resK}</p>
+  <section class="rc" id="res"><div>
+      <div class="light">${tl3(cur.light)}${u.light[cur.light]}</div>
+      <div class="n">≈ ${fy(cur.total)}</div><p>${u.toDni}</p>
+      <div class="kv"><div><b>≈ ${String(cur.cost)} €</b>${u.costL}</div><div><b>${cur.ny === 0 ? u.noWait : fy(cur.ny)} ${lupa('residencia')}</b>${u.left}</div></div>
+    </div><div>
+      <p style="opacity:.85;margin:0">${cur === best ? u.best : u.chosen}</p><h3>${rName(cur)}</h3><p>${rWhy(cur)}</p>
+      ${R.length > 1 ? `<h4>${u.alts}</h4>${R.filter(r => r !== cur).slice(0, 3).map(r => `<button class="alt" data-sel="${r.id}">${tl3(r.light)}<span style="flex:1">${rName(r)}</span><b>≈ ${fy(r.total)}</b></button>`).join('')}` : ''}
+      <div class="row"><button class="btn y" data-goplan>${u.seePlan}</button>${S.full ? '' : `<button class="btn g" style="color:#fff;border-color:rgb(255 255 255/.5)" data-unlock>${u.lockBtn} · ${CONFIG.precio}</button>`}</div>
+  </div></section>
+  <div class="card" style="margin-top:16px"><h3>${u.dates}</h3><div class="dates">${[new Date(), d1, d2, d3].map((d, i) => `<div><i></i>${u.dT[i]}<b>${mY(d)}</b></div>`).join('')}</div></div>
+  ${ppBox}
+  ${notes.map(n => `<div class="note ${n[0]}">${n[1]}</div>`).join('')}
+  <p class="tag" style="margin:18px 0 0">${u.yourAns}</p><div class="ans">${ans}<button data-reset>${u.restart}</button></div>
+  <section id="plan"></section>${notesFoot()}`;
+  plan(cur);
 }
 
-function mbar(r, left){
-  $('mbar').innerHTML = r ? `<span><b>≈ ${fmt(r.total)} años</b> · ≈ ${r.cost} €</span><button class="btn y" data-gores>Ver resultado</button>` : `<span>${left} ${left === 1 ? 'pregunta' : 'preguntas'} para tu resultado</span>`;
-}
-
-function stepHTML(id){
-  const p = P[id]; if (!p) return '';
-  const chk = S.full ? `<input type="checkbox" data-done="${id}" ${S.done[id] ? 'checked' : ''} aria-label="Hecho">` : '';
-  const src = p.src.map(k => `<a href="${L[k][1]}" target="_blank" rel="noopener">${L[k][0]}</a>`).join(' · ');
+function stepHTML(id, n){
+  const u = U(), p = step(id); if (!p) return '';
+  const chk = S.full ? `<input type="checkbox" data-done="${id}" ${S.done[id] ? 'checked' : ''} aria-label="✓">` : '';
+  const src = p.src.map(k => { const l = link(k); return `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`; }).join(' · ');
   const det = S.full
-    ? `<div class="det"><div><h4>Documentos</h4><ul>${p.doc.map(d => `<li>${d}</li>`).join('')}</ul></div><div><h4>Coste</h4>${p.cost}<h4 style="margin-top:10px">Plazo</h4>${p.time}</div><div><h4>Consejo</h4>${p.tip}</div></div>`
-    : `<div class="lock"><span><b>${p.doc.length} documentos</b>, coste, plazos y consejo práctico de este paso</span><button class="btn g" data-unlock>Ver plan completo · ${CONFIG.precio}</button></div>`;
-  return `<div class="st"><div class="hd">${chk}<div><h3>${p.t}</h3><p>${p.f}</p></div></div>${det}<div class="src">Fuente: ${src}</div></div>`;
+    ? `<div class="det"><div><h4>${u.docs}</h4><ul>${p.doc.map(d => `<li>${d}</li>`).join('')}</ul></div><div><h4>${u.cost}</h4>${p.cost}<h4 style="margin-top:10px">${u.time}</h4>${p.time}</div><div><h4>${u.tip}</h4>${p.tip}</div></div>`
+    : `<div class="lock"><span><b>${u.lock(p.doc.length)}</b></span><button class="btn g" data-unlock>${u.lockBtn} · ${CONFIG.precio}</button></div>`;
+  return `<div class="st"><div class="hd">${chk}<div><h3>${p.t} ${lupa(SG[id])}</h3><p>${p.f}</p></div></div>${det}<div class="src">${u.src}: ${src}</div></div>`;
 }
 
-function renderPlan(r){
-  const all = [...new Set(r.ph.flatMap(x => x.p))], dn = all.filter(id => S.done[id]).length;
-  $('plan').innerHTML = `<div class="card" id="plancard"><div class="phead"><div><h2>Tu paso a paso: ${r.name}</h2>
-    ${S.full ? `<p class="ok">Plan completo desbloqueado · ${dn}/${all.length} pasos hechos</p>` : `<p class="tag">Todos los pasos son gratis. El plan completo añade documentos, costes, plazos, lista para marcar y descarga.</p>`}</div>
-    ${S.full ? `<div class="row" style="margin:0"><button class="btn" id="dl">Descargar</button><button class="btn g" id="cp">Copiar</button><button class="btn g" id="pr">Imprimir</button></div>` : ''}</div><p class="tag" id="cpmsg"></p>
-    ${r.ph.map((ph, i) => `<div class="phase"><em>Fase ${i + 1}</em><h2 style="margin:0">${ph.n}</h2><span class="tag">${ph.w}</span></div>${ph.p.map(stepHTML).join('')}`).join('')}
+function plan(r){
+  const u = U(), all = [...new Set(r.ph.flatMap(x => x.p))], dn = all.filter(id => S.done[id]).length;
+  const firstOpen = Math.max(0, r.ph.findIndex(ph => ph.p.some(id => !S.done[id])));
+  $('plan').innerHTML = `<div class="card" style="margin-top:22px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h2>${u.planH}: ${rName(r)}</h2>
+    ${S.full ? `<p class="ok">${u.unlocked(dn, all.length)}</p>` : `<p class="tag">${u.free}</p>`}</div>
+    ${S.full ? `<div class="row" style="margin:0"><button class="btn" id="dl">${u.dl}</button><button class="btn g" id="cp">${u.cp}</button><button class="btn g" id="pr">${u.pr}</button></div>` : ''}</div><p class="tag" id="cpmsg"></p>
+    <ol class="sbs">${r.ph.map((ph, i) => `<li><details ${i === firstOpen ? 'open' : ''}><summary><span class="num">${i + 1}</span><span><b>${phName(ph)}</b><small>${phWhen(ph)}</small></span></summary>${ph.p.map(stepHTML).join('')}</details></li>`).join('')}</ol>
   </div>
-  ${S.full ? '' : `<div class="pay"><div><h2>Tienes ${all.length} pasos por delante. Llévalos todos resueltos.</h2><ul><li>Lista exacta de documentos de cada paso</li><li>Costes, tasas y plazos reales</li><li>Consejos para no perder la cita ni el plazo</li><li>Lista para ir marcando y plan para descargar o imprimir</li></ul></div><div style="text-align:center"><div class="pr">${CONFIG.precio}</div><p class="tag" style="color:#ddd">pago único</p><button class="btn y" data-unlock>Desbloquear</button></div></div>`}`;
+  ${S.full ? '' : `<div class="pay"><div><h2>${u.payH(all.length)}</h2><ul>${u.payL.map(l => `<li>${l}</li>`).join('')}</ul></div><div style="text-align:center"><div class="pr">${CONFIG.precio}</div><p class="tag" style="color:#ddd">${u.once}</p><button class="btn y" data-unlock>${u.unlock}</button></div></div>`}`;
   if (S.full) { $('dl').onclick = () => download(r); $('cp').onclick = () => copy(r); $('pr').onclick = () => { try { window.print(); } catch(e) {} }; }
 }
 
 function planText(r){
-  let t = `RUTA ESPAÑA · Mi plan (${new Date().toLocaleDateString('es-ES')})\nCamino: ${r.name}\nTiempo estimado hasta el DNI: ${fmt(r.total)} años · Coste aprox.: ${r.cost} €\n`;
-  r.ph.forEach((ph, i) => { t += `\n=== FASE ${i + 1}: ${ph.n} (${ph.w}) ===\n`; ph.p.forEach(id => { const p = P[id]; t += `\n[${S.done[id] ? 'x' : ' '}] ${p.t}\n${p.f}\nDocumentos:\n${p.doc.map(d => '  - ' + d).join('\n')}\nCoste: ${p.cost}\nPlazo: ${p.time}\nConsejo: ${p.tip}\nFuente: ${p.src.map(k => L[k][1]).join(' ')}\n`; }); });
-  return t + '\nInformación orientativa, no asesoramiento legal. Confirma siempre en la fuente oficial.\n';
+  const u = U();
+  let t = `${u.txt[0]} (${new Date().toLocaleDateString(S.lang)})\n${u.txt[1]}: ${rName(r)}\n${u.txt[2]}: ${fy(r.total)} · ${u.txt[3]}: ${r.cost} €\n`;
+  r.ph.forEach((ph, i) => { t += `\n=== ${u.phase} ${i + 1}: ${phName(ph)} (${phWhen(ph)}) ===\n`; ph.p.forEach(id => { const p = step(id); t += `\n[${S.done[id] ? 'x' : ' '}] ${p.t}\n${p.f}\n${u.docs}:\n${p.doc.map(d => '  - ' + d).join('\n')}\n${u.cost}: ${p.cost}\n${u.time}: ${p.time}\n${u.tip}: ${p.tip}\n${u.src}: ${p.src.map(k => L_ES[k][1]).join(' ')}\n`; }); });
+  return t + '\n' + u.txt[4] + '\n';
 }
 function download(r){
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([planText(r)], {type:'text/plain'})); a.download = 'mi-ruta-espana.txt'; document.body.appendChild(a); a.click(); a.remove(); $('cpmsg').textContent = 'Plan descargado.'; }
-  catch(e) { $('cpmsg').textContent = 'No se pudo descargar aquí: usa Copiar.'; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([planText(r)], {type:'text/plain'})); a.download = 'mi-ruta-espana.txt'; document.body.appendChild(a); a.click(); a.remove(); $('cpmsg').textContent = U().dlOk; }
+  catch(e) { $('cpmsg').textContent = U().dlFail; }
 }
-function copy(r){
-  navigator.clipboard.writeText(planText(r)).then(() => $('cpmsg').textContent = 'Plan copiado: pégalo en Notas o WhatsApp.').catch(() => $('cpmsg').textContent = 'No se pudo copiar.');
-}
+function copy(r){ navigator.clipboard.writeText(planText(r)).then(() => $('cpmsg').textContent = U().copied).catch(() => $('cpmsg').textContent = U().cpFail); }
+
+function dlg(html){ $('dlgc').innerHTML = html; $('dlg').classList.add('on'); const b = $('dlgc').querySelector('button,input'); if (b) b.focus(); }
 function openPay(){
-  if (CONFIG.pagoUnico) { $('payrow').innerHTML = `<a class="btn y" href="${esc(CONFIG.pagoUnico)}" target="_top" rel="noopener">Pagar ${CONFIG.precio} con tarjeta</a>`; $('demo').style.display = 'none'; }
-  else { $('payrow').innerHTML = ''; $('demo').style.display = 'block'; }
-  $('dlg').classList.add('on');
+  const u = U();
+  dlg(`<h2>${u.dlgH}</h2><p>${u.dlgP}</p>${CONFIG.pagoUnico ? `<div class="row"><a class="btn y big" href="${CONFIG.pagoUnico}" target="_top" rel="noopener">${u.pay} · ${CONFIG.precio}</a></div>` :
+    `<p class="tag">${u.demo}</p><div class="row"><input type="text" id="code" placeholder="${u.code}" aria-label="${u.code}"><button class="btn" id="codeok">${u.unlock}</button></div><p id="codemsg" class="tag"></p>`}
+    <div class="row"><button class="btn g" data-close>${u.close}</button></div>`);
 }
-const curRoute = () => { const R = routes(S.a); return R.find(r => r.id === S.sel) || R[0]; };
-const go = el => el && el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
-const render = () => { renderQs(); renderRes(); };
+function openG(g){ const x = T().G[g]; dlg(`<div class="gh"><span class="lupa">${LUPA}</span><h2 style="margin:0">${x[0]}</h2></div><p style="font-size:18px">${x[1]}</p><div class="row"><button class="btn" data-close>${U().close}</button></div>`); }
+
+function footer(){
+  const u = U();
+  $('ft').innerHTML = `<b>Ruta España</b> · ${u.foot}<br>${u.srcs}: ${['boe','reg','cc','inc','just','cerv'].map(k => { const l = link(k); return `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`; }).join(' · ')}<br>${u.contact}: ${CONFIG.email}`;
+}
+
+function render(top){
+  document.documentElement.lang = S.lang; document.documentElement.dir = T().dir;
+  header(); footer();
+  if (S.v === 'q') question(); else if (S.v === 'res' && complete(S.a)) result(); else { S.v = 'home'; home(); }
+  if (top) window.scrollTo(0, 0);
+}
+const goTo = id => { const el = $(id); if (el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+
+function answer(k, v){
+  S.a[k] = v; S.sel = null;
+  const ks = visible(S.a).map(q => q.k); Object.keys(S.a).forEach(x => { if (!ks.includes(x)) delete S.a[x]; });
+  const vis = visible(S.a), nx = vis.findIndex(q => S.a[q.k] === undefined);
+  if (nx < 0) S.v = 'res'; else { S.i = nx; S.v = 'q'; }
+  save(); render(true);
+}
 
 document.addEventListener('click', e => {
-  const b = e.target.closest('button,input'); if (!b) return;
-  if (b.dataset.k) {
-    const k = b.dataset.k, v = ['t','l'].includes(k) ? Number(b.dataset.v) : b.dataset.v;
-    const was = complete(S.a);
-    S.a[k] = v; S.sel = null;
-    const ks = visible(S.a).map(q => q.k); Object.keys(S.a).forEach(x => { if (!ks.includes(x)) delete S.a[x]; });
-    save(); render();
-    if (!was && complete(S.a) && innerWidth < 900) go($('res'));
-  }
-  else if (b.hasAttribute('data-reset')) { S.a = {}; S.sel = null; S.done = {}; save(); render(); go($('calc')); }
-  else if (b.dataset.sel) { S.sel = b.dataset.sel; save(); renderRes(); }
-  else if (b.hasAttribute('data-goplan')) go($('plan'));
-  else if (b.hasAttribute('data-gores')) go($('res'));
+  const b = e.target.closest('button,input,summary'); if (!b) return;
+  const d = b.dataset;
+  if (d.lang) { S.lang = d.lang; save(); render(false); }
+  else if (b.hasAttribute('data-home')) { S.v = 'home'; save(); render(true); }
+  else if (b.hasAttribute('data-start')) { if (complete(S.a)) S.v = 'res'; else { S.v = 'q'; const nx = visible(S.a).findIndex(q => S.a[q.k] === undefined); S.i = Math.max(0, nx); } save(); render(true); }
+  else if (d.pp) answer('pp', d.pp);
+  else if (d.k) answer(d.k, ['t','l'].includes(d.k) ? Number(d.v) : d.v);
+  else if (b.hasAttribute('data-back')) { if (S.i > 0) S.i--; else S.v = complete(S.a) ? 'res' : 'home'; save(); render(true); }
+  else if (b.hasAttribute('data-next')) { const vis = visible(S.a); if (S.i + 1 < vis.length && S.a[vis[S.i + 1].k] === undefined || S.i + 1 < vis.length && !complete(S.a)) S.i++; else if (complete(S.a)) S.v = 'res'; else S.i++; save(); render(true); }
+  else if (d.goq) { S.v = 'q'; S.i = Number(d.goq); save(); render(true); }
+  else if (b.hasAttribute('data-reset')) { S.a = {}; S.sel = null; S.done = {}; S.v = 'home'; save(); render(true); }
+  else if (d.sel) { S.sel = d.sel; save(); render(false); goTo('res'); }
+  else if (b.hasAttribute('data-goplan')) goTo('plan');
   else if (b.hasAttribute('data-unlock')) openPay();
-  else if (b.dataset.done) { S.done[b.dataset.done] = b.checked; save(); renderPlan(curRoute()); }
-  else if (b.id === 'dlgx') $('dlg').classList.remove('on');
+  else if (d.g) openG(d.g);
+  else if (d.done) { S.done[d.done] = b.checked; save(); plan(curRoute()); }
+  else if (b.hasAttribute('data-close')) $('dlg').classList.remove('on');
   else if (b.id === 'codeok') {
-    if (!CONFIG.pagoUnico && $('code').value.trim().toUpperCase() === CONFIG.codigoPrueba) { S.full = true; save(); $('dlg').classList.remove('on'); renderRes(); }
-    else $('codemsg').textContent = 'Código no válido.';
+    if (!CONFIG.pagoUnico && $('code').value.trim().toUpperCase() === CONFIG.codigoPrueba) { S.full = true; save(); $('dlg').classList.remove('on'); render(false); }
+    else $('codemsg').textContent = U().codeBad;
   }
 });
 $('dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('dlg').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('dlg').classList.remove('on'); });
 
-render();
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.includes('claudeusercontent')) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+render(false);
+if (S.jump) { delete S.jump; save(); setTimeout(() => goTo('plan'), 300); }
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !location.hostname.endsWith('claude.ai') && !location.hostname.includes('claudeusercontent')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 }
-
 </script>
 </body>
 </html>
